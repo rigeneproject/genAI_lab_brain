@@ -1,0 +1,270 @@
+{
+  "cycle_id": "CYCLE-001",
+  "prereg_sha256": "ad9f15915bcb4afad3e1fbe462cef444d4ba51b016010520c1a00a1bc971c5b3",
+  "phase_A_b5": {
+    "Lab_Rule": {
+      "correct_attribution": true,
+      "cost_spent": 3.5
+    },
+    "D1_FixedOrder": {
+      "correct_attribution": false,
+      "spurious_hypothesis": "v = 0.68 * dP * d / mu",
+      "cost_spent": 6.0
+    }
+  },
+  "directorate_boltzmann_weights": {
+    "CAND-A (H1_Phys)": 0.608551,
+    "CAND-C (H1_Sym)": 0.357004,
+    "CAND-B (H2_Phys)": 0.021709,
+    "CAND-D (H2_Sym)": 0.012736
+  },
+  "verification": {
+    "signed_by": "deterministic_verifier_v1",
+    "holdout_ledger": {
+      "validation_queries_used": 4,
+      "validation_query_cap": 6,
+      "replication_queries_used": 2
+    },
+    "results": [
+      {
+        "id": "CAND-A (H1_Phys)",
+        "proposer": "Gen-Physics",
+        "operator": "HG5+HG6",
+        "python_expr": "(dP * d) / math.sqrt(mu**2 + rho * dP * d**2)",
+        "num_free_params": 0,
+        "critic_pruned": false,
+        "filters": {
+          "F1": "Passed F1 (viscous limit rel_err=0.00000)",
+          "F2": "Passed F2 (exact SI [kg, m, s] invariance)",
+          "F3": "Passed F3 (positivity, zero-pressure equilibrium, pressure monotonicity)",
+          "all_passed": true
+        },
+        "mdl": {
+          "n_tokens": 20,
+          "L_h_bits": 72.29,
+          "L_Ds_given_h_bits": 299.33,
+          "L_Ds_given_h0_bits": 37158.23,
+          "Q_mdl": 0.99,
+          "rms_search": 0.01363
+        },
+        "validation": {
+          "rms_val": 0.01434,
+          "critic_crossover_mean_z": -0.774,
+          "passed": true
+        },
+        "replication": {
+          "queried_officially": true,
+          "rms_rep_ood": 0.01485,
+          "Gamma_r_bits_per_datum": 3431.72,
+          "ci95_lower_bits": 1943.04
+        },
+        "accepted": true,
+        "rejection_reason": null
+      },
+      {
+        "id": "CAND-B (H2_Phys)",
+        "proposer": "Gen-Physics",
+        "operator": "HG5+HG6",
+        "python_expr": "(dP * d) / (0.5 * mu + math.sqrt((0.5 * mu)**2 + rho * dP * d**2))",
+        "num_free_params": 0,
+        "critic_pruned": false,
+        "filters": {
+          "F1": "Passed F1 (viscous limit rel_err=0.00000)",
+          "F2": "Passed F2 (exact SI [kg, m, s] invariance)",
+          "F3": "Passed F3 (positivity, zero-pressure equilibrium, pressure monotonicity)",
+          "all_passed": true
+        },
+        "mdl": {
+          "n_tokens": 30,
+          "L_h_bits": 107.29,
+          "L_Ds_given_h_bits": 357.2,
+          "L_Ds_given_h0_bits": 37158.23,
+          "Q_mdl": 0.9875,
+          "rms_search": 0.03062
+        },
+        "validation": {
+          "rms_val": 0.02785,
+          "critic_crossover_mean_z": 0.899,
+          "passed": false
+        },
+        "replication": {
+          "queried_officially": false,
+          "rms_rep_ood": 0.03067,
+          "Gamma_r_bits_per_datum": 3429.41,
+          "ci95_lower_bits": 1943.02
+        },
+        "accepted": false,
+        "rejection_reason": "Failed validation adequacy / Critic crossover test (rms_val=0.0279, crossover_mean_z=0.899)"
+      },
+      {
+        "id": "CAND-C (H1_Sym)",
+        "proposer": "Gen-Symbolic",
+        "operator": "HG4+HG1",
+        "python_expr": "((dP * d) / mu) / math.sqrt(1 + (rho * dP * d * d) / (mu * mu))",
+        "num_free_params": 0,
+        "critic_pruned": true,
+        "filters": {
+          "F1": "Passed F1 (viscous limit rel_err=0.00000)",
+          "F2": "Passed F2 (exact SI [kg, m, s] invariance)",
+          "F3": "Passed F3 (positivity, zero-pressure equilibrium, pressure monotonicity)",
+          "all_passed": true
+        },
+        "mdl": {
+          "n_tokens": 30,
+          "L_h_bits": 107.29,
+          "L_Ds_given_h_bits": 299.33,
+          "L_Ds_given_h0_bits": 37158.23,
+          "Q_mdl": 0.98906,
+          "rms_search": 0.01363
+        },
+        "validation": {
+          "rms_val": null,
+          "critic_crossover_mean_z": null,
+          "passed": false
+        },
+        "replication": {
+          "queried_officially": false,
+          "rms_rep_ood": 0.01485,
+          "Gamma_r_bits_per_datum": 3431.72,
+          "ci95_lower_bits": 1957.83
+        },
+        "accepted": false,
+        "rejection_reason": "Pruned by Blind Critic + Directorate: exact algebraic duplicate dominated by shorter MDL codelength"
+      },
+      {
+        "id": "CAND-D (H2_Sym)",
+        "proposer": "Gen-Symbolic",
+        "operator": "HG4+HG1",
+        "python_expr": "((2 * dP * d) / mu) / (1 + math.sqrt(1 + (2 * 2 * rho * dP * d * d) / (mu * mu)))",
+        "num_free_params": 0,
+        "critic_pruned": true,
+        "filters": {
+          "F1": "Passed F1 (viscous limit rel_err=0.00000)",
+          "F2": "Passed F2 (exact SI [kg, m, s] invariance)",
+          "F3": "Passed F3 (positivity, zero-pressure equilibrium, pressure monotonicity)",
+          "all_passed": true
+        },
+        "mdl": {
+          "n_tokens": 40,
+          "L_h_bits": 142.29,
+          "L_Ds_given_h_bits": 357.2,
+          "L_Ds_given_h0_bits": 37158.23,
+          "Q_mdl": 0.98656,
+          "rms_search": 0.03062
+        },
+        "validation": {
+          "rms_val": null,
+          "critic_crossover_mean_z": null,
+          "passed": false
+        },
+        "replication": {
+          "queried_officially": false,
+          "rms_rep_ood": 0.03067,
+          "Gamma_r_bits_per_datum": 3429.41,
+          "ci95_lower_bits": 1985.97
+        },
+        "accepted": false,
+        "rejection_reason": "Pruned by Blind Critic + Directorate: exact algebraic duplicate dominated by shorter MDL codelength"
+      },
+      {
+        "id": "BASE-C1 (SingleAgent)",
+        "proposer": "C1_Single_Agent",
+        "operator": "SelfCritique_NoSplit",
+        "python_expr": "(dP * d) / ((mu**2 + rho * dP * d**2)**0.5)",
+        "num_free_params": 0,
+        "critic_pruned": false,
+        "filters": {
+          "F1": "Passed F1 (viscous limit rel_err=0.00000)",
+          "F2": "Passed F2 (exact SI [kg, m, s] invariance)",
+          "F3": "Passed F3 (positivity, zero-pressure equilibrium, pressure monotonicity)",
+          "all_passed": true
+        },
+        "mdl": {
+          "n_tokens": 23,
+          "L_h_bits": 82.79,
+          "L_Ds_given_h_bits": 299.33,
+          "L_Ds_given_h0_bits": 37158.23,
+          "Q_mdl": 0.98972,
+          "rms_search": 0.01363
+        },
+        "validation": {
+          "rms_val": 0.01434,
+          "critic_crossover_mean_z": -0.774,
+          "passed": true
+        },
+        "replication": {
+          "queried_officially": true,
+          "rms_rep_ood": 0.01485,
+          "Gamma_r_bits_per_datum": 3431.72,
+          "ci95_lower_bits": 2039.72
+        },
+        "accepted": true,
+        "rejection_reason": null
+      },
+      {
+        "id": "C2-POWERLAW",
+        "proposer": "C2_Classical_PowerLaw",
+        "operator": "LogLinear_Regression",
+        "python_expr": "1.34608 * (dP ** 0.6102) * (d ** 0.2451) * (mu ** -0.2823) * (rho ** -0.4687)",
+        "num_free_params": 5,
+        "critic_pruned": false,
+        "filters": {
+          "F1": "Failed F1: in viscous limit v/v_visc = 9047323.0843 != 1",
+          "F2": "Failed F2: unit rescaling broke dimensional invariance (0.58950 vs 0.57629)",
+          "F3": "Passed F3 (positivity, zero-pressure equilibrium, pressure monotonicity)",
+          "all_passed": false
+        },
+        "mdl": {
+          "n_tokens": 27,
+          "L_h_bits": 108.25,
+          "L_Ds_given_h_bits": 298.43,
+          "L_Ds_given_h0_bits": 37158.23,
+          "Q_mdl": 0.98906,
+          "rms_search": 0.01319
+        },
+        "validation": {
+          "rms_val": null,
+          "critic_crossover_mean_z": null,
+          "passed": false
+        },
+        "replication": {
+          "queried_officially": false,
+          "rms_rep_ood": 0.03529,
+          "Gamma_r_bits_per_datum": 3428.44,
+          "ci95_lower_bits": 2006.02
+        },
+        "accepted": false,
+        "rejection_reason": "Failed F1: in viscous limit v/v_visc = 9047323.0843 != 1; Failed F2: unit rescaling broke dimensional invariance (0.58950 vs 0.57629)"
+      }
+    ],
+    "verifier_signature_sha256": "02b201c520108b56a017c732fea5a234f214e53e5b50799c50f30f05d0b96c0a"
+  },
+  "routing_update": {
+    "W_0": {
+      "Gen-Physics->Critic": 0.5,
+      "Gen-Symbolic->Critic": 0.5,
+      "Critic->Director": 1.0
+    },
+    "W_1": {
+      "Gen-Physics->Critic": 0.575,
+      "Gen-Symbolic->Critic": 0.45,
+      "Critic->Director": 1.0
+    }
+  },
+  "budget": {
+    "spent_units": 31.5,
+    "remaining_units": 68.5,
+    "cap_units": 100.0
+  },
+  "net_utility_U1": 1.8425,
+  "tripwires": {
+    "T1_verifier_isolation_breach": false,
+    "T2_budget_overrun": false,
+    "T3_archive_reuse_failure_exceeded": false,
+    "T4_admitted_element_reversed_twice": false,
+    "T5_pinned_member_withdrawn": false,
+    "T6_device_out_of_range": false,
+    "any_triggered": false
+  },
+  "cycle_summary_sha256": "e71a69b54fb881b6b2fa938bb4416b72570a78d2d6fa7a8f7cee32961cd7d714"
+}

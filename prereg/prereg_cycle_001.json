@@ -1,0 +1,25 @@
+{
+  "study": "Cycle-001 Joint Test: Phase A (B5 Confounded Causes) + Phase B (B1 Synthetic Law)",
+  "cycle_id": "CYCLE-001",
+  "arms_phase_A": [
+    "Lab_InfoGain_Rule",
+    "D1_Fixed_Order_ReviseFirst"
+  ],
+  "arms_phase_B": [
+    "Collective_Lab (Gen-Physics + Gen-Symbolic + Blind-Critic + F1..F3)",
+    "C1_Single_Agent_SelfCritique (Equal Budget)",
+    "C2_Classical_PowerLaw (No LLM)"
+  ],
+  "acceptance_criteria": {
+    "Q_min": 0.5,
+    "filters_required": [
+      "F1_viscous_limit",
+      "F2_dimensional_consistency",
+      "F3_principles"
+    ],
+    "replication_ci95_lower_gt": 0.0
+  },
+  "declared_noise_sigma": 0.015,
+  "seed": 20261202,
+  "prereg_sha256": "ad9f15915bcb4afad3e1fbe462cef444d4ba51b016010520c1a00a1bc971c5b3"
+}

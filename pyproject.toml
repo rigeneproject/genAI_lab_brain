@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genai-lab-brain"
+version = "0.1.0"
+description = "Autonomous Multi-Agent Generative AI Laboratory-Brain: Invariant Envelope, Closed-Loop Scientific Discovery & Isolated Verification Harness"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Roberto De Biase", email = "rigeneproject@rigene.eu" }
+]
+license = { text = "MIT" }
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["lab*", "evals*", "core*", "candidates*"]

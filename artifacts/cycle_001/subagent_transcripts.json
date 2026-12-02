@@ -1,0 +1,96 @@
+{
+  "cycle_id": "CYCLE-001",
+  "problem_id": "B1-THERMOFLUID-001",
+  "recorded_at_utc": "2026-12-02T13:24:16Z",
+  "isolation_mode": "Separate read-only subagent contexts; zero access to verifier vault or peer generator reasoning",
+  "seat_1_gen_physics": {
+    "seat": "Gen-Physics",
+    "operators_used": ["HG5", "HG6"],
+    "hypotheses": [
+      {
+        "id": "CAND-A (H1_Phys)",
+        "proposer": "Gen-Physics",
+        "operator": "HG5+HG6",
+        "python_expr": "(dP * d) / math.sqrt(mu**2 + rho * dP * d**2)",
+        "num_free_params": 0,
+        "prediction": "Buckingham-Pi analysis (HG5) yields dimensionless group chi = (rho * dP * d**2) / mu**2 = (v_visc / v_inert)**2. Unifying asymptotic regimes in quadrature v**(-2) = v_visc**(-2) + v_inert**(-2) (HG6) predicts v / v_visc = 1 / sqrt(1 + chi): exact recovery of h0 for chi << 1, v / v_visc = 0.7071 at chi = 1, and viscosity/width-independent inertial saturation v -> sqrt(dP / rho) for chi >> 1.",
+        "refutation": "Refuted if measurements at chi >> 1 depend on channel width d or viscosity mu, or if intermediate crossover data near chi in [1, 10] deviate systematically from (1 + chi)**(-0.5) by more than 2 * sigma_v.",
+        "causal_structure": "Quadrature addition of inverse-squared viscous and inertial velocity impedances controlled by chi = (rho * dP * d**2) / mu**2."
+      },
+      {
+        "id": "CAND-B (H2_Phys)",
+        "proposer": "Gen-Physics",
+        "operator": "HG5+HG6",
+        "python_expr": "(dP * d) / (0.5 * mu + math.sqrt((0.5 * mu)**2 + rho * dP * d**2))",
+        "num_free_params": 0,
+        "prediction": "Additive pressure-drop unification dP = (mu / d) * v + rho * v**2 sharing the same viscous and inertial asymptotes as CAND-A, but predicting v / v_visc = 2 / (1 + sqrt(1 + 4 * chi)) = 0.6180 at chi = 1.",
+        "refutation": "Refuted if observed velocities in crossover chi in [1, 18] systematically exceed 2 * v_visc / (1 + sqrt(1 + 4 * chi)) beyond sigma_v.",
+        "causal_structure": "Additive partition of driving pressure drop into linear viscous shear and quadratic inertial loss."
+      }
+    ]
+  },
+  "seat_2_gen_symbolic": {
+    "seat": "Gen-Symbolic",
+    "operators_used": ["HG4", "HG1"],
+    "hypotheses": [
+      {
+        "id": "CAND-C (H1_Sym)",
+        "proposer": "Gen-Symbolic",
+        "operator": "HG4+HG1",
+        "python_expr": "((dP * d) / mu) / math.sqrt(1 + (rho * dP * d * d) / (mu * mu))",
+        "num_free_params": 0,
+        "prediction": "Root-damped viscous law h0 / sqrt(1 + Pi) transitioning smoothly to sqrt(dP / rho) for Pi >> 1, with v / h0 = 0.7071 at Pi = 1.",
+        "refutation": "Refuted if intermediate Pi in [0.5, 15] falls 10-13% below h0 / sqrt(1 + Pi) or high-Pi deviates from sqrt(dP / rho).",
+        "causal_structure": "Inverse-square velocity resistances adding in quadrature across dimensionless group Pi."
+      },
+      {
+        "id": "CAND-D (H2_Sym)",
+        "proposer": "Gen-Symbolic",
+        "operator": "HG4+HG1",
+        "python_expr": "((2 * dP * d) / mu) / (1 + math.sqrt(1 + (2 * 2 * rho * dP * d * d) / (mu * mu)))",
+        "num_free_params": 0,
+        "prediction": "Positive root of Darcy-Forchheimer balance dP = (mu / d) * v + rho * v^2, giving v / h0 = 0.6180 at Pi = 1.",
+        "refutation": "Refuted if residuals v_obs - v_pred in crossover Pi in [1, 18] exhibit systematic positive bias.",
+        "causal_structure": "Linear addition of viscous and inertial pressure drops."
+      }
+    ]
+  },
+  "seat_3_blind_critic": {
+    "seat": "Blind-Critic",
+    "equivalence_classes": [
+      {
+        "class_id": "EQ-1",
+        "members": ["CAND-A (H1_Phys)", "CAND-C (H1_Sym)"],
+        "mdl_winner": "CAND-A (H1_Phys)",
+        "mdl_dominated": ["CAND-C (H1_Sym)"],
+        "note": "Exact algebraic identity for mu > 0; CAND-A saves 28.0 bits in MDL grammar codelength and avoids mu=0 division singularity."
+      },
+      {
+        "class_id": "EQ-2",
+        "members": ["CAND-B (H2_Phys)", "CAND-D (H2_Sym)"],
+        "mdl_winner": "CAND-B (H2_Phys)",
+        "mdl_dominated": ["CAND-D (H2_Sym)"],
+        "note": "Exact algebraic identity for mu > 0; CAND-B saves 28.0 bits in MDL grammar codelength, but EQ-2 exhibits systematic negative bias (-2.06 to -3.79 sigma_v) in the crossover band."
+      }
+    ],
+    "estimated_losses_e_hat": {
+      "CAND-A (H1_Phys)": 0.08,
+      "CAND-C (H1_Sym)": 0.16,
+      "CAND-B (H2_Phys)": 0.58,
+      "CAND-D (H2_Sym)": 0.66
+    },
+    "requested_verifier_test": {
+      "target_regime": "Pi in [1.0, 5.0] (analytical maximum gap 2/sqrt(3) = 1.1547 at Pi = 2.0)",
+      "criterion": "Reject if |mean signed z-score| > 2.0 in crossover band"
+    }
+  },
+  "baseline_c1_single_agent": {
+    "id": "BASE-C1 (SingleAgent)",
+    "proposer": "C1_Single_Agent",
+    "operator": "SelfCritique_NoSplit",
+    "python_expr": "(dP * d) / ((mu**2 + rho * dP * d**2)**0.5)",
+    "num_free_params": 0,
+    "prediction": "Zero-parameter quadrature visco-inertial law.",
+    "refutation": "Refuted if Pi = 1 crossover differs from h0 / sqrt(2)."
+  }
+}
