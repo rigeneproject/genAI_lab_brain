@@ -1,57 +1,23 @@
-# `genAI_lab_brain`
+# `genAI_lab_brain` (Track A — Experimental Multi-Agent Scientific Discovery Testbed)
 
-**Seed Architecture & Executed Closed-Loop Simulation (`v0.1.0-seed`)**  
-*Rigene Project — Multi-Agent Generative AI Laboratory & Digital Brain*
+**Complete Specification `v0.3` Architecture, Executed `CYCLE-001` Pilot & Full `Study A (B5)` Commissioning Suite**  
+*Rigene Project — Closed-Loop Scientific Discovery & Research-Policy Evaluation*
 
-`genAI_lab_brain` implements the foundational seed architecture and first executed closed-loop pilot cycle (`CYCLE-001`) specified in:
-- *Founding specification for a multi-agent generative AI laboratory: organisation, mathematical model, discovery method and capability yardstick* (`v0.1`, Dec 2026)
-- *A closed-loop multi-agent architecture for computational scientific discovery: heuristic operators, external verification and minimum description length selection* (Dec 2026)
-- *Building an autonomous GenAI lab-brain — Draft 0.3* (unambiguous symbol schema & tiered holdout accounting)
+`genAI_lab_brain` is the **experimental engineering repository (Track A)** of the Rigene research program, cleanly decoupled from theoretical AGI/ASI capability definitions (**Track B**: [`rigeneproject/defining_agi_asi`](https://github.com/rigeneproject/defining_agi_asi)). It measures—under strict budget parity, isolated external verification, and sequential error control—**which scientific discovery operators and diagnostic control rules actually improve externally replicated results, and by how much**.
 
 ---
 
-## Core Design Principles
+## What Is Included in `v0.3.0`
 
-1. **External Verification Only (`K1`, `K2`):** Language models propose and critique; they never certify truth. Only the isolated deterministic verifier in `evals/` accesses hidden `Validation` and out-of-distribution `Replication` splits or signs outcomes.
-2. **Strict Process & Import Isolation (`K10`, Tripwire `T1`):** Modules in `core/` and `candidates/` are AST-scanned prior to execution and can import **only** `lab/` (no path to `evals/`, filesystem, subprocesses, network, or dynamic `eval`/`exec`).
-3. **Envelope-Bounded Evolution (`K11`, `K12`):** Three-timescale dynamics (`Fast` Boltzmann proposal selection, `Medium` verified-reuse routing plasticity $W_t$ and bounded epigenetic projection $E_t$, `Slow` paired-task protocol admission $\Gamma_s$) operate inside an immutable Founder Envelope.
-4. **Two-Level Closed-Loop Discovery:**
-   - **Instrument & Observation Control (`TA1–TA4`, Benchmark `B5`):** When surprise $\Delta L$ fires, the orchestrator maximizes Lindley's expected information gain per unit cost $I(\mathcal{H}; D_a \mid S_t)/c_t$, explicitly modeling sensor faults alongside physical hypotheses.
-   - **Hypothesis Generation, Filtering & MDL Selection (`HG1–HG7`, `F1–F3`, Benchmark `B1`):** Blind generators and blind critics propose and prune symbolic laws scored by discrete two-part Minimum Description Length $Q(h)$ and tested once on fresh OOD replication data.
-
----
-
-## Repository Layout
-
-```text
-genAI_lab_brain/
-├── CHARTER.md                       # Invariant Core (K1–K14), Tripwires T1–T6 & Draft 0.3 Glossary
-├── TASK_REGISTER.md                 # Hypotheses H1–H9 and current evidentiary status
-├── prereg/
-│   └── prereg_cycle_001.json        # SHA-256 hash-locked preregistration for CYCLE-001
-├── lab/                             # Shared runtime (the ONLY package importable by core/ & candidates/)
-│   ├── types.py                     # Seat, HypothesisRecord, Epigenome, EnvelopeConfig, LabState
-│   ├── budget.py                    # BudgetMeter, verification reserve & pre-call STOP flag guard
-│   ├── record_store.py              # Append-only SHA-256 hash-chained event ledger M_t
-│   └── state.py                     # 3-timescale updates + Heterogeneity, Eigen & Composition laws
-├── evals/                           # Trusted Envelope evaluation & verification harness
-│   ├── isolation.py                 # AST static & hostile-probe scanner (Tripwire T1)
-│   ├── apparatus.py                 # Stage-0 thermo-fluidic simulator + Phase A (B5) controller
-│   ├── filters.py                   # F1 (viscous limit), F2 (SI unit invariance), F3 (principles)
-│   ├── mdl.py                       # Safe AST formula evaluator & discrete two-part MDL Q(h)
-│   ├── baselines.py                 # DeterministicStubMember & C2 5-param log-linear power law
-│   └── verifier.py                  # IsolatedVerifier, HoldoutLedger & Clopper–Pearson bound
-├── core/                            # Admitted elements (empty at seed start per K6 / §10)
-├── candidates/                      # Candidate operator specs under test (imports only lab/)
-│   └── cycle_001_operators.py
-├── artifacts/cycle_001/             # Recorded subagent transcripts, Ds, ledger & signed outcome
-├── reports/
-│   └── cycle_001_report.md          # Detailed scientific report, Status Card & Capability Card
-├── scripts/
-│   └── run_cycle_001.py             # Deterministic end-to-end runner & K14 transcript replay
-└── tests/
-    └── test_harness_and_cycle001.py # Hostile probe, invariant core & dual-execution replay tests
-```
+1. **Complete Normative Specification `v0.3` ([`docs/lab_specification_v0.3.md`](docs/lab_specification_v0.3.md)):**
+   - Full §1–§8 and Appendices A–D with a **collision-free namespaced system glossary** (`env.*`, `lab.*`, `disc.*`, `ver.*`) and plain systems-engineering terminology (retiring unmeasured biological metaphors).
+   - **Dual Sequential Error Control:** Anytime-valid Challenger-vs-Incumbent betting martingales ($\mathcal{E}_k^{\text{rel}}$ + $\alpha$-spending) for protocol releases, generalized $\alpha$-investing (`AlphaInvestingStream`) for candidate hypothesis replications, noise-calibrated `Thresholdout` reusable validation holdouts, and 32-item provider-drift canary checks (`Tripwire T5`).
+2. **Executed Commissioning Suite — `Step 0` + `Study A` ([`reports/study_a_report.md`](reports/study_a_report.md)):**
+   - **Step 0 Error Correlation:** $\hat{\rho}_{\text{err}} = 0.3688 \le 0.80$ ($\hat{n}_{\mathrm{eff}} = 1.899$).
+   - **50-Episode Benchmark `B5` (all 5 confounded-cause families + 3 single-element ablations + Holm correction):** `Lab_Full_Rule` achieves **96.0%** cause-attribution accuracy vs. `D1_FixedOrder` (20.0%), `D2_Random` (26.0%), and `D3_NoRule_Parity` (62.0%, **+34.0 pp**, $p_{\text{Holm}} = 0.00125$, exceeding the preregistered $+15\text{ pp}$ bar), while ablating residual adequacy (`Abl1`: 76%), instrument hypotheses (`Abl2`: 76%), or Pearl's causal intervention tag (`Abl3`: 56%) surgically degrades the exact predicted fault families.
+   - **Blinded Frontier-LLM Informational-Parity Panel (`D3_Frontier_LLM_Parity`):** Demonstrates that when a frontier reasoning LLM is given identical explicit error models and `obs/int` causal tags, it matches `10/10` attributions—proving that structured state $S_t$ carries the epistemic leverage while deterministic Lindley code delivers the same accuracy at **zero LLM token cost**.
+3. **Executed Closed-Loop Discovery Cycle — `CYCLE-001` ([`reports/cycle_001_report.md`](reports/cycle_001_report.md)):**
+   - Joint `B5` calibration + `B1` two-regime physical law discovery with 4 isolated subagent transcripts, `F1–F3` SI invariance filters, discrete two-part MDL $Q(h)$, and OOD replication (`RMSE = 0.01485 m/s`).
 
 ---
 
@@ -60,21 +26,18 @@ genAI_lab_brain/
 Requires **Python 3.10+** (zero external dependencies):
 
 ```bash
-# 1. Run Step 2 Harness acceptance tests (including hostile isolation probes & dual replay)
+# 1. Run full 11-test verification suite (AST hostile probes, v0.3 e-processes, Thresholdout, Cycle-001 & Study A)
 python -m unittest discover -s tests -t . -v
 
-# 2. Re-execute Cycle 001 end-to-end and regenerate signed artifacts
+# 2. Reproduce Study A (Step 0 correlation + 50-episode B5 benchmark + ablations + LLM parity scoring)
+python scripts/run_study_a.py
+
+# 3. Reproduce Cycle 001 (Phase A sensor calibration + Phase B MDL law discovery & OOD replication)
 python scripts/run_cycle_001.py
 ```
 
 ---
 
-## Summary of `CYCLE-001` Results
+## Companion Theoretical Track
 
-See [`reports/cycle_001_report.md`](reports/cycle_001_report.md) for the full data and cards:
-- **Phase A (`B5 Confounded Causes`):** Surprise ($\Delta L = 79.9\text{ bits}$) triggered `TA1_Repeat` $\to$ `TA2_Calibrate`, isolating a sensor gain fault ($g = 0.68$) at cost `3.5` vs baseline `D1` failure at cost `6.0` ($-41.7\%$ cost).
-- **Phase B (`B1 Synthetic Law`):**
-  - `Gen-Physics` (`HG5+HG6`) discovered the exact zero-parameter governing law $v = \frac{\Delta P \cdot d}{\sqrt{\mu^2 + \rho \Delta P d^2}}$ (`CAND-A`, $Q_{\text{MDL}} = 0.98981$, OOD $\text{RMSE}_{\text{rep}} = 0.01485\text{ m/s}$ matching sensor noise $\sigma_v = 0.015\text{ m/s}$, $\Gamma_r = 3431.7\text{ bits/datum}$).
-  - `Blind Critic` identified exact algebraic equivalence classes (`CAND-A == CAND-C`, `CAND-B == CAND-D`), pruning MDL-dominated duplicates and saving $33\%$ of the validation holdout query budget ($4/6$ used).
-  - Classical 5-parameter power-law regression (`C2-POWERLAW`) overfit the search noise ($\text{RMSE}_s = 0.01319\text{ m/s}$) but was blocked pre-validation by `F1` and `F2`, preventing a $+138\%$ OOD error degradation ($\text{RMSE}_{\text{rep}} = 0.03529\text{ m/s}$).
-  - Consistent with Eq. (11) of the *Founding Specification* on single-discipline tasks, single-agent baseline `C1` also found the valid law ($\Sigma = 0.00$ binary), with `CAND-A` achieving a $-14.0\text{ bit}$ shorter MDL codelength (`79.29` vs `93.29` bits).
+- **Track B (Operational AGI/ASI Criteria, Two-Sample Certification & Physico-Biological Bounds `v1.2`):** [`rigeneproject/defining_agi_asi`](https://github.com/rigeneproject/defining_agi_asi)

@@ -9,6 +9,8 @@ from .filters import check_F1_viscous_limit, check_F2_dimensional_consistency, c
 from .mdl import compute_mdl_Q, count_grammar_tokens, eval_safe_formula
 from .baselines import fit_classical_power_law_C2, DeterministicStubMember
 from .verifier import HoldoutLedger, IsolatedVerifier, clopper_pearson_lower_bound
+from .step0_correlation import compute_step0_error_correlation
+from .study_a_b5 import evaluate_study_a, generate_b5_episodes, holm_bonferroni_adjust
 
 __all__ = [
     "IsolationBreachError",
@@ -27,4 +29,8 @@ __all__ = [
     "HoldoutLedger",
     "IsolatedVerifier",
     "clopper_pearson_lower_bound",
+    "compute_step0_error_correlation",
+    "evaluate_study_a",
+    "generate_b5_episodes",
+    "holm_bonferroni_adjust",
 ]

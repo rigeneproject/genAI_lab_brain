@@ -21,6 +21,13 @@ from .state import (
     eigen_verification_floor,
     multidisciplinary_success_rates,
 )
+from .sequential import (
+    challenger_incumbent_eprocess,
+    alpha_spending_p_series,
+    AlphaInvestingStream,
+    CalibratedThresholdout,
+    verify_provider_canary_fingerprint,
+)
 
 __all__ = [
     "Seat",
@@ -38,4 +45,9 @@ __all__ = [
     "effective_independent_judgements",
     "eigen_verification_floor",
     "multidisciplinary_success_rates",
+    "challenger_incumbent_eprocess",
+    "alpha_spending_p_series",
+    "AlphaInvestingStream",
+    "CalibratedThresholdout",
+    "verify_provider_canary_fingerprint",
 ]

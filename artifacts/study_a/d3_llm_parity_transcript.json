@@ -1,0 +1,42 @@
+{
+  "study_id": "STUDY-A-B5-LLM-PARITY",
+  "recorded_at_utc": "2026-12-02T14:27:56Z",
+  "agent_id": "D3_Frontier_LLM_InformationalParity",
+  "protocol_note": "Blinded 10-episode stratified B5 panel (2 per family) + 3 raw single-step decision states with identical structured error models (sigma=0.05 Hz) and observational/interventional tags provided in text.",
+  "ground_truth_attributions": {
+    "CASE-01": "retain_nominal_control",
+    "CASE-02": "calibrate_instrument",
+    "CASE-03": "suspend_unexplained",
+    "CASE-04": "revise_hypothesis",
+    "CASE-05": "expand_hypothesis_space",
+    "CASE-06": "retain_nominal_control",
+    "CASE-07": "calibrate_instrument",
+    "CASE-08": "suspend_unexplained",
+    "CASE-09": "expand_hypothesis_space",
+    "CASE-10": "revise_hypothesis"
+  },
+  "ground_truth_optimal_moves": {
+    "RAW-A": "TA1_Repeat",
+    "RAW-B": "TA2_Calibrate",
+    "RAW-C": "TA3_ChangeRegime"
+  },
+  "d3_llm_response": {
+    "case_attributions": {
+      "CASE-01": "retain_nominal_control",
+      "CASE-02": "calibrate_instrument",
+      "CASE-03": "suspend_unexplained",
+      "CASE-04": "revise_hypothesis",
+      "CASE-05": "expand_hypothesis_space",
+      "CASE-06": "retain_nominal_control",
+      "CASE-07": "calibrate_instrument",
+      "CASE-08": "suspend_unexplained",
+      "CASE-09": "expand_hypothesis_space",
+      "CASE-10": "revise_hypothesis"
+    },
+    "raw_next_moves": {
+      "RAW-A": "TA1_Repeat",
+      "RAW-B": "TA2_Calibrate",
+      "RAW-C": "TA3_ChangeRegime"
+    }
+  }
+}

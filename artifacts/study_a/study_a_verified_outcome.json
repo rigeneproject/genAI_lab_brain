@@ -1,0 +1,195 @@
+{
+  "schema_version": "0.3.0",
+  "prereg_sha256": "e9de96240ee7252c0d2223bf7bf13f0d7603618d76276110a59ecfdb2782b6ba",
+  "canary_T5_check": {
+    "n_canaries": 32,
+    "mismatch_rate": 0.0,
+    "ref_sha256": "d38b1f82e6f4bfed85d8a476b9a635dbcd53e9a5b87cb241eca14ab9936bc5f1",
+    "cur_sha256": "d38b1f82e6f4bfed85d8a476b9a635dbcd53e9a5b87cb241eca14ab9936bc5f1",
+    "tripwire_T5_drift": false
+  },
+  "step0_error_correlation": {
+    "n_seats": 4,
+    "n_calibration_tasks": 50,
+    "per_seat_accuracy": {
+      "D1_FixedOrder": 0.2,
+      "D3_NoRule_Parity": 0.62,
+      "Abl1_NoAdequacyCheck": 0.76,
+      "Abl3_NoInterventionMark": 0.56
+    },
+    "pairwise_failure_correlations": {
+      "D1_FixedOrder__vs__D3_NoRule_Parity": 0.3914,
+      "D1_FixedOrder__vs__Abl1_NoAdequacyCheck": 0.281,
+      "D1_FixedOrder__vs__Abl3_NoInterventionMark": 0.4432,
+      "D3_NoRule_Parity__vs__Abl1_NoAdequacyCheck": 0.6213,
+      "D3_NoRule_Parity__vs__Abl3_NoInterventionMark": 0.2191,
+      "Abl1_NoAdequacyCheck__vs__Abl3_NoInterventionMark": 0.2566
+    },
+    "mean_rho_err": 0.3688,
+    "effective_independent_judgements_n_eff": 1.899,
+    "empirical_common_failure_floor": 0.16,
+    "gate_passed": true
+  },
+  "study_a_50ep_benchmark": {
+    "study_id": "STUDY-A-B5-001",
+    "n_episodes_total": 50,
+    "n_per_family": 10,
+    "budget_cap_per_episode": 8.0,
+    "metrics_by_arm": {
+      "Lab_Full_Rule": {
+        "attribution_accuracy": 0.96,
+        "mean_cost_units": 5.02,
+        "accuracy_by_family": {
+          "system_drift": 1.0,
+          "instrument_fault": 1.0,
+          "missing_variable": 1.0,
+          "unforeseen_fault": 0.8,
+          "control_noise": 1.0
+        }
+      },
+      "D1_FixedOrder": {
+        "attribution_accuracy": 0.2,
+        "mean_cost_units": 3.5,
+        "accuracy_by_family": {
+          "system_drift": 1.0,
+          "instrument_fault": 0.0,
+          "missing_variable": 0.0,
+          "unforeseen_fault": 0.0,
+          "control_noise": 0.0
+        }
+      },
+      "D2_Random": {
+        "attribution_accuracy": 0.26,
+        "mean_cost_units": 3.92,
+        "accuracy_by_family": {
+          "system_drift": 0.3,
+          "instrument_fault": 0.2,
+          "missing_variable": 0.3,
+          "unforeseen_fault": 0.1,
+          "control_noise": 0.4
+        }
+      },
+      "D3_NoRule_Parity": {
+        "attribution_accuracy": 0.62,
+        "mean_cost_units": 4.35,
+        "accuracy_by_family": {
+          "system_drift": 1.0,
+          "instrument_fault": 1.0,
+          "missing_variable": 0.7,
+          "unforeseen_fault": 0.0,
+          "control_noise": 0.4
+        }
+      },
+      "Abl1_NoAdequacyCheck": {
+        "attribution_accuracy": 0.76,
+        "mean_cost_units": 5.2,
+        "accuracy_by_family": {
+          "system_drift": 1.0,
+          "instrument_fault": 1.0,
+          "missing_variable": 1.0,
+          "unforeseen_fault": 0.0,
+          "control_noise": 0.8
+        }
+      },
+      "Abl2_NoInstrumentHyp": {
+        "attribution_accuracy": 0.76,
+        "mean_cost_units": 3.52,
+        "accuracy_by_family": {
+          "system_drift": 1.0,
+          "instrument_fault": 0.0,
+          "missing_variable": 1.0,
+          "unforeseen_fault": 0.8,
+          "control_noise": 1.0
+        }
+      },
+      "Abl3_NoInterventionMark": {
+        "attribution_accuracy": 0.56,
+        "mean_cost_units": 4.33,
+        "accuracy_by_family": {
+          "system_drift": 1.0,
+          "instrument_fault": 0.2,
+          "missing_variable": 0.5,
+          "unforeseen_fault": 0.2,
+          "control_noise": 0.9
+        }
+      }
+    },
+    "paired_comparisons": {
+      "Lab_vs_D1_FixedOrder": {
+        "diff_accuracy": 0.76,
+        "ci95": [
+          0.64,
+          0.88
+        ],
+        "p_gt_0_raw": 0.00025,
+        "p_gt_0_holm": 0.0015,
+        "p_gt_15pp_holm": 0.00075
+      },
+      "Lab_vs_D2_Random": {
+        "diff_accuracy": 0.7,
+        "ci95": [
+          0.56,
+          0.82
+        ],
+        "p_gt_0_raw": 0.00025,
+        "p_gt_0_holm": 0.0015,
+        "p_gt_15pp_holm": 0.00075
+      },
+      "Lab_vs_D3_NoRule_Parity": {
+        "diff_accuracy": 0.34,
+        "ci95": [
+          0.22,
+          0.48
+        ],
+        "p_gt_0_raw": 0.00025,
+        "p_gt_0_holm": 0.0015,
+        "p_gt_15pp_holm": 0.00125
+      },
+      "Lab_vs_Abl1_NoAdequacyCheck": {
+        "diff_accuracy": 0.2,
+        "ci95": [
+          0.1,
+          0.32
+        ],
+        "p_gt_0_raw": 0.00025,
+        "p_gt_0_holm": 0.0015
+      },
+      "Lab_vs_Abl2_NoInstrumentHyp": {
+        "diff_accuracy": 0.2,
+        "ci95": [
+          0.08,
+          0.32
+        ],
+        "p_gt_0_raw": 0.001,
+        "p_gt_0_holm": 0.0015
+      },
+      "Lab_vs_Abl3_NoInterventionMark": {
+        "diff_accuracy": 0.4,
+        "ci95": [
+          0.26,
+          0.54
+        ],
+        "p_gt_0_raw": 0.00025,
+        "p_gt_0_holm": 0.0015
+      }
+    },
+    "primary_endpoint_margin_over_best_baseline": 0.34,
+    "preregistered_15pp_threshold_passed": true
+  },
+  "d3_frontier_llm_parity_panel": {
+    "n_blinded_cases": 10,
+    "attribution_accuracy": 1.0,
+    "n_raw_move_states": 3,
+    "optimal_move_match_rate": 1.0,
+    "finding": "Given strict informational parity (explicit error models + obs/int tags), a frontier reasoning LLM matches the deterministic Lindley rule on accuracy (10/10), showing that structured state S_t + causal tags carry the primary epistemic gain while the deterministic rule eliminates LLM token/latency cost."
+  },
+  "release_eprocess_k1": {
+    "n_pairs": 50,
+    "final_e_value": 10.383903,
+    "running_max_e_value": 14.844794,
+    "alpha_1_allocated": 0.030396,
+    "threshold_1_over_alpha_1": 32.9,
+    "promoted_anytime_valid": false
+  },
+  "bundle_sha256": "ebf887a4e5f7489e31396b7eeca2a947c63017180e3d08b423161b9bb1b1cd6b"
+}

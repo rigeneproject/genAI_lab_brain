@@ -1,0 +1,18 @@
+{
+  "study_id": "STUDY-A-B5-001",
+  "spec_version": "0.3.0",
+  "n_episodes": 50,
+  "families": [
+    "system_drift",
+    "instrument_fault",
+    "missing_variable",
+    "unforeseen_fault",
+    "control_noise"
+  ],
+  "budget_cap_per_episode": 8.0,
+  "primary_endpoint": "correct_cause_attribution_share",
+  "preregistered_margin_threshold": 0.15,
+  "multiplicity_adjustment": "Holm (1979) step-down + anytime-valid e-process",
+  "seed": 20261202,
+  "prereg_sha256": "e9de96240ee7252c0d2223bf7bf13f0d7603618d76276110a59ecfdb2782b6ba"
+}
