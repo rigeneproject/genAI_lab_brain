@@ -1,0 +1,226 @@
+{
+ "project": "PRJ-001",
+ "from": "macro-phase 1 (building agent's cloud workspace)",
+ "to": "macro-phase 2 (laboratory's local machine)",
+ "date": "2026-12-03",
+ "predictions_sha256": "775c2e7852e19d9df46bf22453fb2f2a3d1fc36d218961b077695cc730e3c646",
+ "conditions_before_any_local_run": [
+  "review of the project by a session on another model (K8)",
+  "founder's decisions 1 to 4 of README section 8",
+  "harness gates of the laboratory on suite/ and skills/"
+ ],
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "4d7b6ad4d801225ebc01df0abf114418d2cb9d79f4b5dece7adf68c866502b21"
+  },
+  {
+   "path": "extraction/EXTRACTION-001.json",
+   "sha256": "f418a4de670f3dd8f837374d044a7a3c5ade11c0e6713db569204da5419d572b"
+  },
+  {
+   "path": "package/PREDICTIONS.json",
+   "sha256": "775c2e7852e19d9df46bf22453fb2f2a3d1fc36d218961b077695cc730e3c646"
+  },
+  {
+   "path": "package/PREREG-DRAFT.md",
+   "sha256": "f3f8c42cb631ac7613e5dc3a5a8290c457c3fc3291f386d9bcf66becc89dda07"
+  },
+  {
+   "path": "runs/R1/README.md",
+   "sha256": "7c550934f20fa7ad9b55ea1ed842b814e1b630b63eaa6f1c150da4d15644ffca"
+  },
+  {
+   "path": "runs/R1/SHA256SUMS",
+   "sha256": "998ce792378ab5469826777cb0763e17f9d81da937024f27ffa027ad125ef574"
+  },
+  {
+   "path": "runs/R1/make_corpus_records.py",
+   "sha256": "a72cbffd98c93421873c29980ce4618eb858687947912263cfae729292b26575"
+  },
+  {
+   "path": "runs/R1/posthoc_adaptive_schedule.py",
+   "sha256": "b613e5f4c529fd8dd31b328d51e0c44a534259d5adc5a08545ae657ad4eaf76a"
+  },
+  {
+   "path": "runs/R1/result.json",
+   "sha256": "2f0bba1265f0c1bfe84a635a500bcf270d31ff0c0396cec742d7ec472e881e3f"
+  },
+  {
+   "path": "runs/R1/result_first_run.json",
+   "sha256": "1ad223f63abccbc7c8fe0f50263ea3e6a8f0adab5a1c43808f83e333e7357e15"
+  },
+  {
+   "path": "runs/R1/result_posthoc_adaptive.json",
+   "sha256": "1f43f13b2d02a9642db836f7a209ecf3798acc8473d2a9b7f698bcf65c348a20"
+  },
+  {
+   "path": "runs/R1/run_r1.py",
+   "sha256": "5c0d437f2624fcea5a766fba8f136dbd1c17538ce8f70ed78c6abdd16ad7ced5"
+  },
+  {
+   "path": "skills/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "skills/manifest.json",
+   "sha256": "7b6a3d235ac41246f05c87c7361ac2662da6292728a6e55d6bb74d5393cb4c55"
+  },
+  {
+   "path": "skills/examples/EX-F1.json",
+   "sha256": "a2af90befed730afa9c1d481adae64df9f902ab14a1069f31fffce1607d132fb"
+  },
+  {
+   "path": "skills/examples/EX-F2.json",
+   "sha256": "7f30dc83c84a3b52b4b583f7530c3ba3be803e26183bd0c3547015e9cba28808"
+  },
+  {
+   "path": "skills/examples/EX-F3.json",
+   "sha256": "167aacf13710742e0a8813a684b23207274c29579ede39498878d8671bbf112f"
+  },
+  {
+   "path": "skills/examples/EX-F4.json",
+   "sha256": "c9e6c6634cdcf9419d0da8e7935628183495765340c12700dc76905252c06473"
+  },
+  {
+   "path": "skills/examples/EX-F5.json",
+   "sha256": "2f884f44435ecf342d8c337acc09d08a99c86dd5e10a5023025fefc86b21f5db"
+  },
+  {
+   "path": "skills/examples/EX-F6.json",
+   "sha256": "5fcdfdb7435951a824143f1eb840cda9891996b4b37fcbfdfe3bc78093665bc4"
+  },
+  {
+   "path": "skills/examples/EX-F7.json",
+   "sha256": "5f132fcf0f64ea0da9bd3bea40a54de195e2f2ad188e09b1bbab7d584b2b6d73"
+  },
+  {
+   "path": "skills/examples/EX-F8.json",
+   "sha256": "87bb84343c857a9facd2acacde37b1499e00505a22cd2f8b315c6586d4a46674"
+  },
+  {
+   "path": "skills/procedures/PR01-build-a-task-family.md",
+   "sha256": "b5056cdf31671a605d0351c926841baa9e0a0c2766f93a1f45e473592fed8dd3"
+  },
+  {
+   "path": "skills/procedures/PR02-units-before-arithmetic.md",
+   "sha256": "72b10e297445602dbb21b4eacabf60fff3460e1df53183541348d9f4403c55d7"
+  },
+  {
+   "path": "skills/procedures/PR03-identifiability-first.md",
+   "sha256": "a984dc1a1931aed963de175c8088fa63cfec4cf4c5077eaf2af2ea52af9dfa26"
+  },
+  {
+   "path": "skills/procedures/PR04-exact-before-heuristic.md",
+   "sha256": "689cf096f1e85fad1f1a22bcb3e7959ba7a90dc6a6821b5845fafc253e07d3ce"
+  },
+  {
+   "path": "skills/procedures/PR05-model-run-protocol.md",
+   "sha256": "048120b2897e2d040d0a930ef200b54f398860feddc2ad5a1e74f230ae7e41a6"
+  },
+  {
+   "path": "skills/procedures/PR06-power-before-measurement.md",
+   "sha256": "7ba42f951c02e932aeda9535d2023a261c283a8260e322a49561e3e4219826b6"
+  },
+  {
+   "path": "skills/procedures/PR07-governing-text-word-for-word.md",
+   "sha256": "1bffe76ab2df486353199394a22264a1cbeb5e193d1b6d31115adcfedf1728e9"
+  },
+  {
+   "path": "skills/procedures/PR08-tests-that-separate-variants.md",
+   "sha256": "87bc6def56897e3a31eb7a4f2c4d5ba73b7262fc214feb7b623cad815d2ec067"
+  },
+  {
+   "path": "skills/procedures/PR09-reserve-the-complete-path.md",
+   "sha256": "7553bb6a9bf200a3dfd5d4e7cd7b5655e05c4b45acb7ae8e07aea20080f6ac12"
+  },
+  {
+   "path": "skills/procedures/PR10-skill-hygiene.md",
+   "sha256": "8b586f1ff10ca5ed415ddf7f5117d1094ac547084acc5a44cb24ccbef6f14862"
+  },
+  {
+   "path": "skills/tests/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "skills/tests/test_tools.py",
+   "sha256": "50b3ff6b97ec95d4a5d6742970dd0f12eb6ad19b61fb53215dd9c94cd8624567"
+  },
+  {
+   "path": "skills/tools/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "skills/tools/diagnosis.py",
+   "sha256": "4b0cf9cf13bdbb8516218124cc38854c736092f581feb4f06e9cf5ba9c268d9c"
+  },
+  {
+   "path": "skills/tools/energy.py",
+   "sha256": "7e8527214796a4e325125b1babd417167594eca40f9bea1a7adfd53b0fb0ae8d"
+  },
+  {
+   "path": "skills/tools/indicators.py",
+   "sha256": "f6002a9804a74fb5fc7473ea374a7167da4755ba11d10723b6f16082d5412e92"
+  },
+  {
+   "path": "skills/tools/numeric.py",
+   "sha256": "7c256053f317e0ec2452487147c25ee576deea4e664e931e5efc3f9c4a5b35b7"
+  },
+  {
+   "path": "skills/tools/optimize.py",
+   "sha256": "87d50e3b540d71a09830d50a6e966b5e3d79f7662db88dc22b03be5bed1eec44"
+  },
+  {
+   "path": "skills/tools/reliability.py",
+   "sha256": "b8d4ace108aa7e90cdeb0d1cd3d1926b94cf6a4038ca7010aef7326bc223507d"
+  },
+  {
+   "path": "suite/__init__.py",
+   "sha256": "b7983efa5953801c19f1eb1315eab7ff4b4504d8a85eeb094fbd7ee5d64b2c52"
+  },
+  {
+   "path": "suite/cli.py",
+   "sha256": "2b07eaaa417ff2884df440578b156b4a3380c2a1ad5cc63101bdbfd87119ed75"
+  },
+  {
+   "path": "suite/common.py",
+   "sha256": "ada48265568c1091c9b149fbd944abb469b1f6b98742fa4be30c77abf9e06a38"
+  },
+  {
+   "path": "suite/families/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "suite/families/f1_building_retrofit.py",
+   "sha256": "7d133982143fb04c0267f9316adf7a8a21561ccc0e8deeda05c7b1cb9b7e1bf1"
+  },
+  {
+   "path": "suite/families/f2_iot_diagnosis.py",
+   "sha256": "3344adbf2b5412e933dc3dd843b4806d275a94a51eca557ee7161b7e5bc2a11a"
+  },
+  {
+   "path": "suite/families/f3_ev_charging.py",
+   "sha256": "6e94daa32dbf7faa1baef8e806a29c6acbbbc1ae807cc6b7d4fa046adbc9629b"
+  },
+  {
+   "path": "suite/families/f4_robot_path.py",
+   "sha256": "6bf63d7fdaaa439c06943a06199932943207bb961a2c191935599691021ac9cb"
+  },
+  {
+   "path": "suite/families/f5_sdg_indicators.py",
+   "sha256": "88cd24df4d9a1982a8bf8906058f62aae89b8ddb74fdc7e0b4e8398facb35db9"
+  },
+  {
+   "path": "suite/families/f6_quantum_dot.py",
+   "sha256": "19a1dd95fe42a3bfea4e845c4a8af59a7c5100917f219f151000306e582dfd70"
+  },
+  {
+   "path": "suite/families/f7_iot_payback.py",
+   "sha256": "a80c41924582b040f80cee41513f0e358d131134c0ed7b44cee32c9c1c90198b"
+  },
+  {
+   "path": "suite/families/f8_agent_pipeline.py",
+   "sha256": "a17d576cdf3c245100b2622edf1370e387e7692c2a3671f517cd7edcc2218987"
+  }
+ ]
+}

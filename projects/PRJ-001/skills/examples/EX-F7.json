@@ -1,0 +1,64 @@
+{
+ "answer": {
+  "lifetime_net_kg": 225064,
+  "option": "D2",
+  "payback_years": 0.01
+ },
+ "family": "F7",
+ "id": "EX-F7",
+ "kind": "example",
+ "seed_range": "calibration",
+ "solved_with": "skill tools (runs/R1/run_r1.py: skill_solve)",
+ "task": {
+  "family": "F7",
+  "human_minutes_assumed": 10,
+  "level": 2,
+  "public": {
+   "Q": 794315,
+   "T_max": 2,
+   "ef_el": 0.368,
+   "ef_q": 0.213,
+   "options": [
+    {
+     "L": 7,
+     "N": 212,
+     "emb_gw": 60.4,
+     "emb_node": 2.56,
+     "id": "D1",
+     "p_gw": 5.0,
+     "p_node": 1.004,
+     "s": 0.09
+    },
+    {
+     "L": 8,
+     "N": 48,
+     "emb_gw": 99.3,
+     "emb_node": 4.52,
+     "id": "D2",
+     "p_gw": 7.2,
+     "p_node": 1.474,
+     "s": 0.168
+    },
+    {
+     "L": 4,
+     "N": 309,
+     "emb_gw": 58.5,
+     "emb_node": 1.07,
+     "id": "D3",
+     "p_gw": 13.7,
+     "p_node": 1.344,
+     "s": 0.089
+    }
+   ]
+  },
+  "seed": 0,
+  "statement": "Each deployment option has N sensor nodes and one gateway, with embodied emissions (kg CO2e per node and for the gateway), a continuous electric power draw (W per node and for the gateway) and a lifetime L (years). It saves a fraction s of the building's annual energy use Q (kWh) whose emission factor is ef_q (kg per kWh); its own electricity has factor ef_el. Annual net saving = s*Q*ef_q - (N*p_node + p_gw) * 8.76 * ef_el (kg/yr). Payback = embodied total / annual net saving (years; infinite if the saving is not positive). Lifetime net = annual net saving * L - embodied total. Choose the option with the largest lifetime net among those with payback at most T_max. Answer as JSON: {\"option\": id, \"payback_years\": number (2 decimals), \"lifetime_net_kg\": number (0 decimals)}.",
+  "task_id": "F7-L2-52ae09299de7"
+ },
+ "title": "Carbon payback of IoT energy-management deployments",
+ "verdict": {
+  "passed": true,
+  "reason": "ok",
+  "verifier": "suite F7"
+ }
+}

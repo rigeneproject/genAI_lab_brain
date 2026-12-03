@@ -1,0 +1,172 @@
+{
+ "answer": {
+  "energy": 23,
+  "path": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    6
+   ]
+  ]
+ },
+ "family": "F4",
+ "id": "EX-F4",
+ "kind": "example",
+ "seed_range": "calibration",
+ "solved_with": "skill tools (runs/R1/run_r1.py: skill_solve)",
+ "task": {
+  "family": "F4",
+  "human_minutes_assumed": 10,
+  "level": 2,
+  "public": {
+   "B": 13,
+   "chargers": [
+    [
+     2,
+     2
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "goal": [
+    6,
+    6
+   ],
+   "grid": [
+    [
+     1,
+     1,
+     4,
+     2,
+     -1,
+     2,
+     -1
+    ],
+    [
+     4,
+     4,
+     1,
+     4,
+     -1,
+     2,
+     2
+    ],
+    [
+     2,
+     1,
+     1,
+     -1,
+     -1,
+     4,
+     2
+    ],
+    [
+     2,
+     1,
+     4,
+     3,
+     2,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     4,
+     1,
+     3,
+     3,
+     1
+    ],
+    [
+     -1,
+     3,
+     4,
+     1,
+     4,
+     1,
+     -1
+    ],
+    [
+     2,
+     2,
+     1,
+     1,
+     2,
+     3,
+     1
+    ]
+   ],
+   "start": [
+    0,
+    0
+   ]
+  },
+  "seed": 0,
+  "statement": "A robot moves on a grid by one cell up, down, left or right. Entering a cell costs its terrain value in energy; cells marked -1 are obstacles. The battery starts full at capacity B and must never go below 0; after paying to enter a charger cell the battery is refilled to B. Find a path from start to goal with the least total energy. Answer as JSON: {\"path\": [[row, col], ...] from start to goal, \"energy\": integer}.",
+  "task_id": "F4-L2-727e8201af8a"
+ },
+ "title": "Least-energy path of a battery-limited mobile robot",
+ "verdict": {
+  "passed": true,
+  "reason": "ok",
+  "verifier": "suite F4"
+ }
+}

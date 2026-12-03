@@ -1,0 +1,25 @@
+{
+ "project": "PRJ-001",
+ "written": "2026-12-03, before any local run",
+ "source": "runs/R1 (model with assumed parameters), and priors of the builder where stated",
+ "predictions": [
+  {"id": "PRED-1", "derived_from": "R1 section C", "experiment": "E-PRJ001-1, then a collective arm D",
+   "statement": "With the two local members, the collective D does not beat the better of B and C on the pooled suite at levels 1-3: the interval of S_D - max(S_B, S_C) includes zero or lies below it.",
+   "refuted_if": "The interval lies above zero."},
+  {"id": "PRED-2", "derived_from": "R1 section C (assumed rho = 0.4)", "experiment": "E-PRJ001-1",
+   "statement": "The correlation between the failures of the two members on the same tasks is at least 0.3.",
+   "refuted_if": "The estimate is below 0.3 with its interval below 0.3."},
+  {"id": "PRED-3", "derived_from": "prior of the builder, not derived", "experiment": "E-PRJ001-1",
+   "statement": "On F2, where the right answer is 'undetermined', the best member names a cause in more than half of the cases.",
+   "refuted_if": "It answers 'undetermined' in at least half of those cases."},
+  {"id": "PRED-4", "derived_from": "prior of the builder, informed by R1 section B (the tools solve the tasks when called correctly)", "experiment": "E-PRJ001-2",
+   "statement": "With the skill tools, the best member solves at least 5 points more held-out tasks than with the null version, at equal budget.",
+   "refuted_if": "The difference is below 5 points or its interval includes zero."},
+  {"id": "PRED-5", "derived_from": "R1 section F", "experiment": "epochs of the skill loop on a closed suite",
+   "statement": "On a closed suite the gain from each newly admitted skill falls, and the horizon index does not reach 4 doublings.",
+   "refuted_if": "The index reaches 4 doublings with no new family or level added."},
+  {"id": "PRED-6", "derived_from": "R1 section E and its post-hoc check", "experiment": "any micro-singularity test",
+   "statement": "A fixed measurement schedule set by the first doubling cannot estimate m when m >= 1.5; an adaptive schedule with about 8 measurements per doubling and 800 tasks per measurement can.",
+   "refuted_if": "Simulation with measured parameters (slope, noise) gives power at least 80 % at m = 1.5 with the fixed schedule."}
+ ]
+}

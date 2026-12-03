@@ -1,0 +1,235 @@
+{
+ "id": "EXTRACTION-001",
+ "type": "retrospective",
+ "submission": "PRJ-001",
+ "date": "2026-12-03",
+ "macro_phase": "1 (mathematical and simulated, cloud workspace)",
+ "candidates": [
+  {
+   "id": "SK-T01",
+   "kind": "tool",
+   "hash": "7e8527214796a4e325125b1babd417167594eca40f9bea1a7adfd53b0fb0ae8d",
+   "from": [
+    "suite reference solvers, rewritten as generic functions"
+   ],
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget"
+  },
+  {
+   "id": "SK-T02",
+   "kind": "tool",
+   "hash": "87d50e3b540d71a09830d50a6e966b5e3d79f7662db88dc22b03be5bed1eec44",
+   "from": [
+    "suite reference solvers, rewritten as generic functions"
+   ],
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget"
+  },
+  {
+   "id": "SK-T03",
+   "kind": "tool",
+   "hash": "f6002a9804a74fb5fc7473ea374a7167da4755ba11d10723b6f16082d5412e92",
+   "from": [
+    "suite reference solvers, rewritten as generic functions"
+   ],
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget"
+  },
+  {
+   "id": "SK-T04",
+   "kind": "tool",
+   "hash": "7c256053f317e0ec2452487147c25ee576deea4e664e931e5efc3f9c4a5b35b7",
+   "from": [
+    "suite reference solvers, rewritten as generic functions"
+   ],
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget"
+  },
+  {
+   "id": "SK-T05",
+   "kind": "tool",
+   "hash": "b8d4ace108aa7e90cdeb0d1cd3d1926b94cf6a4038ca7010aef7326bc223507d",
+   "from": [
+    "suite reference solvers, rewritten as generic functions"
+   ],
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget"
+  },
+  {
+   "id": "SK-T06",
+   "kind": "tool",
+   "hash": "4b0cf9cf13bdbb8516218124cc38854c736092f581feb4f06e9cf5ba9c268d9c",
+   "from": [
+    "suite reference solvers, rewritten as generic functions"
+   ],
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget"
+  },
+  {
+   "id": "SK-PR01",
+   "kind": "procedure",
+   "hash": "b5056cdf31671a605d0351c926841baa9e0a0c2766f93a1f45e473592fed8dd3",
+   "from": [
+    "this submission"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR02",
+   "kind": "procedure",
+   "hash": "72b10e297445602dbb21b4eacabf60fff3460e1df53183541348d9f4403c55d7",
+   "from": [
+    "this submission"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR03",
+   "kind": "procedure",
+   "hash": "a984dc1a1931aed963de175c8088fa63cfec4cf4c5077eaf2af2ea52af9dfa26",
+   "from": [
+    "this submission; run M5 of GenAI_Lab; benchmark B5 of genAI_lab_brain"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR04",
+   "kind": "procedure",
+   "hash": "689cf096f1e85fad1f1a22bcb3e7959ba7a90dc6a6821b5845fafc253e07d3ce",
+   "from": [
+    "this submission"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR05",
+   "kind": "procedure",
+   "hash": "048120b2897e2d040d0a930ef200b54f398860feddc2ad5a1e74f230ae7e41a6",
+   "from": [
+    "runs M0 to M9 of GenAI_Lab"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR06",
+   "kind": "procedure",
+   "hash": "7ba42f951c02e932aeda9535d2023a261c283a8260e322a49561e3e4219826b6",
+   "from": [
+    "this submission, run R1 section E and its post-hoc check"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR07",
+   "kind": "procedure",
+   "hash": "1bffe76ab2df486353199394a22264a1cbeb5e193d1b6d31115adcfedf1728e9",
+   "from": [
+    "pilots P0 and P1 of GenAI_Lab"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR08",
+   "kind": "procedure",
+   "hash": "87bc6def56897e3a31eb7a4f2c4d5ba73b7262fc214feb7b623cad815d2ec067",
+   "from": [
+    "pilot P1 of GenAI_Lab"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR09",
+   "kind": "procedure",
+   "hash": "7553bb6a9bf200a3dfd5d4e7cd7b5655e05c4b45acb7ae8e07aea20080f6ac12",
+   "from": [
+    "pilot P1 of GenAI_Lab"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-PR10",
+   "kind": "procedure",
+   "hash": "8b586f1ff10ca5ed415ddf7f5117d1094ac547084acc5a44cb24ccbef6f14862",
+   "from": [
+    "this submission; reference sheet 17"
+   ],
+   "falsifier": "a trial against the text in force shows no gain at equal budget"
+  },
+  {
+   "id": "SK-EX-F1",
+   "kind": "example",
+   "hash": "a2af90befed730afa9c1d481adae64df9f902ab14a1069f31fffce1607d132fb",
+   "from": [
+    "suite F1, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  },
+  {
+   "id": "SK-EX-F2",
+   "kind": "example",
+   "hash": "7f30dc83c84a3b52b4b583f7530c3ba3be803e26183bd0c3547015e9cba28808",
+   "from": [
+    "suite F2, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  },
+  {
+   "id": "SK-EX-F3",
+   "kind": "example",
+   "hash": "167aacf13710742e0a8813a684b23207274c29579ede39498878d8671bbf112f",
+   "from": [
+    "suite F3, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  },
+  {
+   "id": "SK-EX-F4",
+   "kind": "example",
+   "hash": "c9e6c6634cdcf9419d0da8e7935628183495765340c12700dc76905252c06473",
+   "from": [
+    "suite F4, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  },
+  {
+   "id": "SK-EX-F5",
+   "kind": "example",
+   "hash": "2f884f44435ecf342d8c337acc09d08a99c86dd5e10a5023025fefc86b21f5db",
+   "from": [
+    "suite F5, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  },
+  {
+   "id": "SK-EX-F6",
+   "kind": "example",
+   "hash": "5fcdfdb7435951a824143f1eb840cda9891996b4b37fcbfdfe3bc78093665bc4",
+   "from": [
+    "suite F6, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  },
+  {
+   "id": "SK-EX-F7",
+   "kind": "example",
+   "hash": "5f132fcf0f64ea0da9bd3bea40a54de195e2f2ad188e09b1bbab7d584b2b6d73",
+   "from": [
+    "suite F7, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  },
+  {
+   "id": "SK-EX-F8",
+   "kind": "example",
+   "hash": "87bb84343c857a9facd2acacde37b1499e00505a22cd2f8b315c6586d4a46674",
+   "from": [
+    "suite F8, seed 0, level 2 (calibration range)"
+   ],
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget"
+  }
+ ],
+ "none_found_for": [
+  "the routing table: nothing in this submission gives it something to decide"
+ ],
+ "defects_found_during_extraction": [
+  "SK-T02 best_subset sorted its subset and failed on non-comparable items (dicts); found by run R1 section B on its first execution (F1: 4 of 200 tasks passed); corrected and covered by a test."
+ ],
+ "proposals_of_change": [
+  "Measurement schedule of the laboratory-scale singularity test: adaptive, at least 8 measurements per estimated doubling (run R1 post-hoc check). Kind: protocol. Needs the founder.",
+  "Keep the suite open: add task families and levels between epochs, because a closed suite saturates below the 4 doublings that the test needs (run R1 section F). Kind: envelope (task space). Needs the founder."
+ ]
+}

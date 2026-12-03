@@ -1,0 +1,49 @@
+{
+ "answer": {
+  "config": [
+   "r3",
+   "r3",
+   "r3"
+  ],
+  "utility": 26.0649
+ },
+ "family": "F8",
+ "id": "EX-F8",
+ "kind": "example",
+ "seed_range": "calibration",
+ "solved_with": "skill tools (runs/R1/run_r1.py: skill_solve)",
+ "task": {
+  "family": "F8",
+  "human_minutes_assumed": 10,
+  "level": 2,
+  "public": {
+   "V": 50,
+   "steps": [
+    {
+     "c": 4.87,
+     "p": 0.524,
+     "v": 1.05
+    },
+    {
+     "c": 3.08,
+     "p": 0.809,
+     "v": 0.92
+    },
+    {
+     "c": 1.53,
+     "p": 0.812,
+     "v": 0.88
+    }
+   ]
+  },
+  "seed": 0,
+  "statement": "A pipeline runs its steps in order; it succeeds only if every step succeeds. Step i succeeds on one attempt with probability p, an attempt costs c and a check costs v. Per step choose 'none' (one attempt, no check: success p, cost c) or 'rK' with K in 1..3 (attempt, then a perfect check; on failure retry, at most K attempts: success 1-(1-p)^K, expected cost (c+v) * sum_{j<K} (1-p)^j). Utility = V * product(step successes) - sum(expected costs). Choose one option per step to maximise utility. Answer as JSON: {\"config\": [option per step], \"utility\": number}.",
+  "task_id": "F8-L2-6834f6dd4610"
+ },
+ "title": "Retries and checks of an agent pipeline for the best utility",
+ "verdict": {
+  "passed": true,
+  "reason": "ok",
+  "verifier": "suite F8"
+ }
+}

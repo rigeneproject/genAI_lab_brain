@@ -1,0 +1,95 @@
+{
+ "answer": {
+  "sensors": {
+   "s1": "none",
+   "s2": "source"
+  }
+ },
+ "family": "F2",
+ "id": "EX-F2",
+ "kind": "example",
+ "seed_range": "calibration",
+ "solved_with": "skill tools (runs/R1/run_r1.py: skill_solve)",
+ "task": {
+  "family": "F2",
+  "human_minutes_assumed": 10,
+  "level": 2,
+  "public": {
+   "sensors": [
+    {
+     "B": 101.8,
+     "R": 500.0,
+     "e": 376.0,
+     "g": 0.964,
+     "id": "s1",
+     "noise_sd": 0.601,
+     "readings_off": [
+      98.726,
+      98.336,
+      97.725,
+      98.817,
+      97.914,
+      97.914
+     ],
+     "readings_on": [
+      460.204,
+      460.689,
+      460.593,
+      460.95,
+      460.529,
+      459.95
+     ],
+     "readings_ref": [
+      482.077,
+      481.135,
+      480.798,
+      481.387,
+      482.263,
+      482.415
+     ]
+    },
+    {
+     "B": 103.6,
+     "R": 500.0,
+     "e": 429.3,
+     "g": 1.138,
+     "id": "s2",
+     "noise_sd": 0.722,
+     "readings_off": [
+      117.643,
+      116.246,
+      117.853,
+      118.383,
+      117.722,
+      118.803
+     ],
+     "readings_on": [
+      399.842,
+      398.504,
+      398.918,
+      399.586,
+      399.013,
+      398.324
+     ],
+     "readings_ref": [
+      568.894,
+      569.742,
+      568.782,
+      569.482,
+      569.575,
+      568.99
+     ]
+    }
+   ]
+  },
+  "seed": 0,
+  "statement": "Each sensor reads y = g*(B + e*u) + noise, with u = 0 (source off) or 1 (source on). Nominal g, B, e and the noise standard deviation are given, with repeated readings off and on and, for some sensors, readings of a reference standard (y_ref = g*R, R given). Exactly one cause acts on each sensor: none, sensor_gain (g reduced), source (e reduced), ambient (B reduced) or supply (B and e reduced by the same factor). Name the cause of each sensor, or answer 'undetermined' when the data cannot separate the possible causes. Answer as JSON: {\"sensors\": {sensor id: cause or \"undetermined\"}}.",
+  "task_id": "F2-L2-a69034e838fe"
+ },
+ "title": "IoT sensor diagnosis with confounded causes",
+ "verdict": {
+  "passed": true,
+  "reason": "ok",
+  "verifier": "suite F2"
+ }
+}

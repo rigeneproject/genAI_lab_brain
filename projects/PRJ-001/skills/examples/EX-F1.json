@@ -1,0 +1,69 @@
+{
+ "answer": {
+  "annual_emissions_kg": 784.537,
+  "options": [],
+  "system": "S1"
+ },
+ "family": "F1",
+ "id": "EX-F1",
+ "kind": "example",
+ "seed_range": "calibration",
+ "solved_with": "skill tools (runs/R1/run_r1.py: skill_solve)",
+ "task": {
+  "family": "F1",
+  "human_minutes_assumed": 10,
+  "level": 2,
+  "public": {
+   "H0": 153.6,
+   "HDD": 2092,
+   "budget": 18000,
+   "options": [
+    {
+     "cost": 8500,
+     "dH": 25.1,
+     "id": "O1"
+    },
+    {
+     "cost": 4000,
+     "dH": 15.3,
+     "id": "O2"
+    },
+    {
+     "cost": 8000,
+     "dH": 14.0,
+     "id": "O3"
+    },
+    {
+     "cost": 3500,
+     "dH": 16.2,
+     "id": "O4"
+    }
+   ],
+   "systems": [
+    {
+     "cost": 0,
+     "ef": 0.202,
+     "eff": 0.91,
+     "id": "S0",
+     "type": "boiler"
+    },
+    {
+     "cop": 2.89,
+     "cost": 16000,
+     "ef": 0.294,
+     "id": "S1",
+     "type": "heat_pump"
+    }
+   ]
+  },
+  "seed": 0,
+  "statement": "A building has a heat loss coefficient H0 (W/K) and a site with HDD heating degree-days (K*day/yr). Annual useful heat demand is Q = H * HDD * 24 / 1000 kWh, where H = H0 minus the sum of dH of the insulation options chosen. Exactly one heating system is chosen: a boiler (fuel use Q/eff, emissions factor ef in kg CO2 per kWh of fuel) or a heat pump (electricity Q/cop, factor ef per kWh electricity). The total cost of chosen options and system must not exceed the budget. Choose the options and the system that minimise annual CO2 emissions. Answer as JSON: {\"options\": [option ids], \"system\": system id, \"annual_emissions_kg\": number}.",
+  "task_id": "F1-L2-9cc5f429e9f6"
+ },
+ "title": "Building retrofit for least heating emissions under a budget",
+ "verdict": {
+  "passed": true,
+  "reason": "ok",
+  "verifier": "suite F1"
+ }
+}

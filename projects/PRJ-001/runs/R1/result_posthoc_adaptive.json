@@ -1,0 +1,125 @@
+{
+ "replications": 200,
+ "rows": [
+  {
+   "declared_m_above_1": 0.0,
+   "doublings": 6,
+   "estimable": 193,
+   "m": 0.8,
+   "mean_m_hat": 0.826,
+   "mean_tasks_spent_on_measurement": 8147,
+   "measurements_per_doubling_target": 4,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.0,
+   "doublings": 6,
+   "estimable": 200,
+   "m": 0.8,
+   "mean_m_hat": 0.812,
+   "mean_tasks_spent_on_measurement": 17210,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.0,
+   "doublings": 6,
+   "estimable": 200,
+   "m": 0.8,
+   "mean_m_hat": 0.814,
+   "mean_tasks_spent_on_measurement": 64948,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 800
+  },
+  {
+   "declared_m_above_1": 0.025,
+   "doublings": 6,
+   "estimable": 168,
+   "m": 1.0,
+   "mean_m_hat": 1.021,
+   "mean_tasks_spent_on_measurement": 5794,
+   "measurements_per_doubling_target": 4,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.02,
+   "doublings": 6,
+   "estimable": 191,
+   "m": 1.0,
+   "mean_m_hat": 1.013,
+   "mean_tasks_spent_on_measurement": 12445,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.065,
+   "doublings": 6,
+   "estimable": 200,
+   "m": 1.0,
+   "mean_m_hat": 1.011,
+   "mean_tasks_spent_on_measurement": 46216,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 800
+  },
+  {
+   "declared_m_above_1": 0.625,
+   "doublings": 6,
+   "estimable": 125,
+   "m": 1.2,
+   "mean_m_hat": 1.223,
+   "mean_tasks_spent_on_measurement": 4958,
+   "measurements_per_doubling_target": 4,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.885,
+   "doublings": 6,
+   "estimable": 180,
+   "m": 1.2,
+   "mean_m_hat": 1.218,
+   "mean_tasks_spent_on_measurement": 10343,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.995,
+   "doublings": 6,
+   "estimable": 199,
+   "m": 1.2,
+   "mean_m_hat": 1.211,
+   "mean_tasks_spent_on_measurement": 40492,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 800
+  },
+  {
+   "declared_m_above_1": 0.525,
+   "doublings": 6,
+   "estimable": 105,
+   "m": 1.5,
+   "mean_m_hat": 1.516,
+   "mean_tasks_spent_on_measurement": 4275,
+   "measurements_per_doubling_target": 4,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.74,
+   "doublings": 6,
+   "estimable": 148,
+   "m": 1.5,
+   "mean_m_hat": 1.513,
+   "mean_tasks_spent_on_measurement": 8723,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 200
+  },
+  {
+   "declared_m_above_1": 0.96,
+   "doublings": 6,
+   "estimable": 192,
+   "m": 1.5,
+   "mean_m_hat": 1.515,
+   "mean_tasks_spent_on_measurement": 37292,
+   "measurements_per_doubling_target": 8,
+   "tasks_per_measurement": 800
+  }
+ ]
+}

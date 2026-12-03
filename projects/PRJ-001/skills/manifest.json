@@ -1,0 +1,823 @@
+{
+ "schema": "PRJ-001 skill manifest v0.1 (fields of reference sheet 17)",
+ "date": "2026-12-03",
+ "rule": "No skill imports suite/ or reads hidden data. The set in force is frozen for the length of an experiment.",
+ "skills": [
+  {
+   "id": "SK-T01",
+   "kind": "tool",
+   "path": "skills/tools/energy.py",
+   "hash": "7e8527214796a4e325125b1babd417167594eca40f9bea1a7adfd53b0fb0ae8d",
+   "title": "Energy and emissions accounting: heat demand from degree-days, continuous loads, boiler and heat-pump emissions",
+   "scope": {
+    "subproblems": [
+     "SP01-units",
+     "SP02-emissions",
+     "SP03-degree-days"
+    ],
+    "disciplines": [
+     "energy systems",
+     "climate accounting"
+    ],
+    "user": "seat; orchestrator; builder"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite reference solvers, rewritten as generic functions"
+    ]
+   },
+   "tests": [
+    "skills/tests/test_tools.py (same author: first check only)",
+    "runs/R1 section B: verifier passes solvers built from the tool"
+   ],
+   "conditions": {
+    "python": ">=3.10",
+    "dependencies": "standard library"
+   },
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget",
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "upkeep_tokens": 120,
+   "status": "candidate (awaiting tests by a tester that did not write it)"
+  },
+  {
+   "id": "SK-T02",
+   "kind": "tool",
+   "path": "skills/tools/optimize.py",
+   "hash": "87d50e3b540d71a09830d50a6e966b5e3d79f7662db88dc22b03be5bed1eec44",
+   "title": "Exact discrete optimisation for small instances: subsets, assignments, min-cost flow, shortest path with a resource",
+   "scope": {
+    "subproblems": [
+     "SP04-subset-search",
+     "SP05-flow-scheduling",
+     "SP06-resource-shortest-path"
+    ],
+    "disciplines": [
+     "operations research",
+     "robotics"
+    ],
+    "user": "seat; orchestrator; builder"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite reference solvers, rewritten as generic functions"
+    ]
+   },
+   "tests": [
+    "skills/tests/test_tools.py (same author: first check only)",
+    "runs/R1 section B: verifier passes solvers built from the tool"
+   ],
+   "conditions": {
+    "python": ">=3.10",
+    "dependencies": "standard library"
+   },
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget",
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "upkeep_tokens": 264,
+   "status": "candidate (awaiting tests by a tester that did not write it)"
+  },
+  {
+   "id": "SK-T03",
+   "kind": "tool",
+   "path": "skills/tools/indicators.py",
+   "hash": "f6002a9804a74fb5fc7473ea374a7167da4755ba11d10723b6f16082d5412e92",
+   "title": "Indicator aggregation with an explicit missing-data rule (Agenda 2030 style)",
+   "scope": {
+    "subproblems": [
+     "SP07-weighted-aggregation"
+    ],
+    "disciplines": [
+     "public statistics"
+    ],
+    "user": "seat; orchestrator; builder"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite reference solvers, rewritten as generic functions"
+    ]
+   },
+   "tests": [
+    "skills/tests/test_tools.py (same author: first check only)",
+    "runs/R1 section B: verifier passes solvers built from the tool"
+   ],
+   "conditions": {
+    "python": ">=3.10",
+    "dependencies": "standard library"
+   },
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget",
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "upkeep_tokens": 94,
+   "status": "candidate (awaiting tests by a tester that did not write it)"
+  },
+  {
+   "id": "SK-T04",
+   "kind": "tool",
+   "path": "skills/tools/numeric.py",
+   "hash": "7c256053f317e0ec2452487147c25ee576deea4e664e931e5efc3f9c4a5b35b7",
+   "title": "Root finding with a monotonicity check; Brus model of quantum confinement",
+   "scope": {
+    "subproblems": [
+     "SP08-root-finding",
+     "SP09-quantum-confinement"
+    ],
+    "disciplines": [
+     "numerical methods",
+     "nanotechnology"
+    ],
+    "user": "seat; orchestrator; builder"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite reference solvers, rewritten as generic functions"
+    ]
+   },
+   "tests": [
+    "skills/tests/test_tools.py (same author: first check only)",
+    "runs/R1 section B: verifier passes solvers built from the tool"
+   ],
+   "conditions": {
+    "python": ">=3.10",
+    "dependencies": "standard library"
+   },
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget",
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "upkeep_tokens": 77,
+   "status": "candidate (awaiting tests by a tester that did not write it)"
+  },
+  {
+   "id": "SK-T05",
+   "kind": "tool",
+   "path": "skills/tools/reliability.py",
+   "hash": "b8d4ace108aa7e90cdeb0d1cd3d1926b94cf6a4038ca7010aef7326bc223507d",
+   "title": "Reliability and expected cost of agent steps with retries and checks; carbon payback",
+   "scope": {
+    "subproblems": [
+     "SP12-reliability-composition",
+     "SP13-lifecycle-payback"
+    ],
+    "disciplines": [
+     "reliability engineering",
+     "life-cycle assessment"
+    ],
+    "user": "seat; orchestrator; builder"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite reference solvers, rewritten as generic functions"
+    ]
+   },
+   "tests": [
+    "skills/tests/test_tools.py (same author: first check only)",
+    "runs/R1 section B: verifier passes solvers built from the tool"
+   ],
+   "conditions": {
+    "python": ">=3.10",
+    "dependencies": "standard library"
+   },
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget",
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "upkeep_tokens": 128,
+   "status": "candidate (awaiting tests by a tester that did not write it)"
+  },
+  {
+   "id": "SK-T06",
+   "kind": "tool",
+   "path": "skills/tools/diagnosis.py",
+   "hash": "4b0cf9cf13bdbb8516218124cc38854c736092f581feb4f06e9cf5ba9c268d9c",
+   "title": "Identifiability check and diagnosis among single causes; separating observables",
+   "scope": {
+    "subproblems": [
+     "SP10-identifiability",
+     "SP11-standard-error"
+    ],
+    "disciplines": [
+     "instrumentation",
+     "causal reasoning"
+    ],
+    "user": "seat; orchestrator; builder"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite reference solvers, rewritten as generic functions"
+    ]
+   },
+   "tests": [
+    "skills/tests/test_tools.py (same author: first check only)",
+    "runs/R1 section B: verifier passes solvers built from the tool"
+   ],
+   "conditions": {
+    "python": ">=3.10",
+    "dependencies": "standard library"
+   },
+   "falsifier": "a seat with the tool solves no more tasks of its sub-problems than without it, at equal budget",
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "upkeep_tokens": 159,
+   "status": "candidate (awaiting tests by a tester that did not write it)"
+  },
+  {
+   "id": "SK-PR01",
+   "kind": "procedure",
+   "path": "skills/procedures/PR01-build-a-task-family.md",
+   "hash": "b5056cdf31671a605d0351c926841baa9e0a0c2766f93a1f45e473592fed8dd3",
+   "title": "Build a task family with a deterministic verifier",
+   "scope": {
+    "user": "builder; coder seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "this submission"
+    ],
+    "records": [
+     "suite/"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 327,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR02",
+   "kind": "procedure",
+   "path": "skills/procedures/PR02-units-before-arithmetic.md",
+   "hash": "72b10e297445602dbb21b4eacabf60fff3460e1df53183541348d9f4403c55d7",
+   "title": "Units and dimensions before arithmetic",
+   "scope": {
+    "user": "every seat that computes"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "this submission"
+    ],
+    "records": [
+     "suite/families/"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 135,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR03",
+   "kind": "procedure",
+   "path": "skills/procedures/PR03-identifiability-first.md",
+   "hash": "a984dc1a1931aed963de175c8088fa63cfec4cf4c5077eaf2af2ea52af9dfa26",
+   "title": "Identifiability before diagnosis",
+   "scope": {
+    "user": "critic; analyst of errors; apparatus controller"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "this submission; run M5 of GenAI_Lab; benchmark B5 of genAI_lab_brain"
+    ],
+    "records": [
+     "suite/families/f2_iot_diagnosis.py"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 189,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR04",
+   "kind": "procedure",
+   "path": "skills/procedures/PR04-exact-before-heuristic.md",
+   "hash": "689cf096f1e85fad1f1a22bcb3e7959ba7a90dc6a6821b5845fafc253e07d3ce",
+   "title": "Exact optimisation before heuristics on small instances",
+   "scope": {
+    "user": "generator; coder seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "this submission"
+    ],
+    "records": [
+     "suite/families/"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 196,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR05",
+   "kind": "procedure",
+   "path": "skills/procedures/PR05-model-run-protocol.md",
+   "hash": "048120b2897e2d040d0a930ef200b54f398860feddc2ad5a1e74f230ae7e41a6",
+   "title": "Protocol of a model run",
+   "scope": {
+    "user": "building agent"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "runs M0 to M9 of GenAI_Lab"
+    ],
+    "records": [
+     "GenAI_Lab: artifacts/M0..M7, Organismic_AI_ILF/M9"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 195,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR06",
+   "kind": "procedure",
+   "path": "skills/procedures/PR06-power-before-measurement.md",
+   "hash": "7ba42f951c02e932aeda9535d2023a261c283a8260e322a49561e3e4219826b6",
+   "title": "Power analysis before a measurement",
+   "scope": {
+    "user": "building agent; director"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "this submission, run R1 section E and its post-hoc check"
+    ],
+    "records": [
+     "runs/R1/result.json",
+     "runs/R1/result_posthoc_adaptive.json"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 145,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR07",
+   "kind": "procedure",
+   "path": "skills/procedures/PR07-governing-text-word-for-word.md",
+   "hash": "1bffe76ab2df486353199394a22264a1cbeb5e193d1b6d31115adcfedf1728e9",
+   "title": "Governing text delivered word for word",
+   "scope": {
+    "user": "orchestrator"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "pilots P0 and P1 of GenAI_Lab"
+    ],
+    "records": [
+     "GenAI_Lab: reports/REPORT-P0.md F1; reports/REPORT-P1.md C1, C21"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 131,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR08",
+   "kind": "procedure",
+   "path": "skills/procedures/PR08-tests-that-separate-variants.md",
+   "hash": "87bc6def56897e3a31eb7a4f2c4d5ba73b7262fc214feb7b623cad815d2ec067",
+   "title": "Tests that separate close variants (mutation check)",
+   "scope": {
+    "user": "tester; author of hidden tests"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "pilot P1 of GenAI_Lab"
+    ],
+    "records": [
+     "GenAI_Lab: reports/REPORT-P1.md F7"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 141,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR09",
+   "kind": "procedure",
+   "path": "skills/procedures/PR09-reserve-the-complete-path.md",
+   "hash": "7553bb6a9bf200a3dfd5d4e7cd7b5655e05c4b45acb7ae8e07aea20080f6ac12",
+   "title": "Reserve the budget of the complete path",
+   "scope": {
+    "user": "orchestrator; budget meter"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "pilot P1 of GenAI_Lab"
+    ],
+    "records": [
+     "GenAI_Lab: docs/engineering/04-security-and-budget.md item 7 (C10)"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 123,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-PR10",
+   "kind": "procedure",
+   "path": "skills/procedures/PR10-skill-hygiene.md",
+   "hash": "8b586f1ff10ca5ed415ddf7f5117d1094ac547084acc5a44cb24ccbef6f14862",
+   "title": "Skill hygiene: extraction, scope and separation",
+   "scope": {
+    "user": "retrospective seat; building agent"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "this submission; reference sheet 17"
+    ],
+    "records": [
+     "runs/R1/run_r1.py section B"
+    ]
+   },
+   "tests": [],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "a trial against the text in force shows no gain at equal budget",
+   "upkeep_tokens": 193,
+   "status": "candidate (enters only after a trial)"
+  },
+  {
+   "id": "SK-EX-F1",
+   "kind": "example",
+   "path": "skills/examples/EX-F1.json",
+   "hash": "a2af90befed730afa9c1d481adae64df9f902ab14a1069f31fffce1607d132fb",
+   "title": "Worked example: Building retrofit for least heating emissions under a budget",
+   "scope": {
+    "subproblems": [
+     "SP01-units",
+     "SP02-emissions",
+     "SP03-degree-days",
+     "SP04-subset-search",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "building physics",
+     "emissions accounting",
+     "combinatorial optimisation"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F1, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 441,
+   "status": "candidate (verified record)"
+  },
+  {
+   "id": "SK-EX-F2",
+   "kind": "example",
+   "path": "skills/examples/EX-F2.json",
+   "hash": "7f30dc83c84a3b52b4b583f7530c3ba3be803e26183bd0c3547015e9cba28808",
+   "title": "Worked example: IoT sensor diagnosis with confounded causes",
+   "scope": {
+    "subproblems": [
+     "SP10-identifiability",
+     "SP11-standard-error",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "instrumentation physics",
+     "statistics",
+     "causal reasoning"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F2, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 521,
+   "status": "candidate (verified record)"
+  },
+  {
+   "id": "SK-EX-F3",
+   "kind": "example",
+   "path": "skills/examples/EX-F3.json",
+   "hash": "167aacf13710742e0a8813a684b23207274c29579ede39498878d8671bbf112f",
+   "title": "Worked example: Electric-vehicle charging schedule for least emissions",
+   "scope": {
+    "subproblems": [
+     "SP01-units",
+     "SP02-emissions",
+     "SP05-flow-scheduling",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "power systems",
+     "network optimisation",
+     "emissions accounting"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F3, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 660,
+   "status": "candidate (verified record)"
+  },
+  {
+   "id": "SK-EX-F4",
+   "kind": "example",
+   "path": "skills/examples/EX-F4.json",
+   "hash": "c9e6c6634cdcf9419d0da8e7935628183495765340c12700dc76905252c06473",
+   "title": "Worked example: Least-energy path of a battery-limited mobile robot",
+   "scope": {
+    "subproblems": [
+     "SP06-resource-shortest-path",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "motion planning",
+     "graph algorithms",
+     "energy budgeting"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F4, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 485,
+   "status": "candidate (verified record)"
+  },
+  {
+   "id": "SK-EX-F5",
+   "kind": "example",
+   "path": "skills/examples/EX-F5.json",
+   "hash": "2f884f44435ecf342d8c337acc09d08a99c86dd5e10a5023025fefc86b21f5db",
+   "title": "Worked example: Agenda 2030 indicators from district data with missing values",
+   "scope": {
+    "subproblems": [
+     "SP07-weighted-aggregation",
+     "SP11-standard-error",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "statistics",
+     "indicator methodology",
+     "data handling"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F5, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 692,
+   "status": "candidate (verified record)"
+  },
+  {
+   "id": "SK-EX-F6",
+   "kind": "example",
+   "path": "skills/examples/EX-F6.json",
+   "hash": "5fcdfdb7435951a824143f1eb840cda9891996b4b37fcbfdfe3bc78093665bc4",
+   "title": "Worked example: Quantum-dot radius for a target emission wavelength",
+   "scope": {
+    "subproblems": [
+     "SP01-units",
+     "SP08-root-finding",
+     "SP09-quantum-confinement",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "quantum physics",
+     "materials chemistry",
+     "numerical methods"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F6, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 420,
+   "status": "candidate (verified record)"
+  },
+  {
+   "id": "SK-EX-F7",
+   "kind": "example",
+   "path": "skills/examples/EX-F7.json",
+   "hash": "5f132fcf0f64ea0da9bd3bea40a54de195e2f2ad188e09b1bbab7d584b2b6d73",
+   "title": "Worked example: Carbon payback of IoT energy-management deployments",
+   "scope": {
+    "subproblems": [
+     "SP01-units",
+     "SP02-emissions",
+     "SP04-subset-search",
+     "SP13-lifecycle-payback",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "life-cycle assessment",
+     "IoT engineering",
+     "energy accounting"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F7, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 474,
+   "status": "candidate (verified record)"
+  },
+  {
+   "id": "SK-EX-F8",
+   "kind": "example",
+   "path": "skills/examples/EX-F8.json",
+   "hash": "87bb84343c857a9facd2acacde37b1499e00505a22cd2f8b315c6586d4a46674",
+   "title": "Worked example: Retries and checks of an agent pipeline for the best utility",
+   "scope": {
+    "subproblems": [
+     "SP04-subset-search",
+     "SP12-reliability-composition",
+     "SP14-feasibility-check"
+    ],
+    "disciplines": [
+     "reliability engineering",
+     "decision theory",
+     "agent design"
+    ],
+    "user": "seat"
+   },
+   "provenance": {
+    "submission": "PRJ-001",
+    "extracted_by": "building agent (cloud session)",
+    "from": [
+     "suite F8, seed 0, level 2 (calibration range)"
+    ]
+   },
+   "tests": [
+    "verified by the suite verifier: True"
+   ],
+   "conditions": {},
+   "uses": 0,
+   "trust": null,
+   "credit": null,
+   "falsifier": "retrieving it for tasks of its family does not raise success at equal budget",
+   "upkeep_tokens": 332,
+   "status": "candidate (verified record)"
+  }
+ ]
+}

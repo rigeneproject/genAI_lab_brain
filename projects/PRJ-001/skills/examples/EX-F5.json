@@ -1,0 +1,114 @@
+{
+ "answer": {
+  "municipality": {
+   "11.6.2": 27.57,
+   "17.8.1": 66.86,
+   "7.1.1": 89.91
+  },
+  "regions": {}
+ },
+ "family": "F5",
+ "id": "EX-F5",
+ "kind": "example",
+ "seed_range": "calibration",
+ "solved_with": "skill tools (runs/R1/run_r1.py: skill_solve)",
+ "task": {
+  "family": "F5",
+  "human_minutes_assumed": 10,
+  "level": 2,
+  "public": {
+   "districts": [
+    {
+     "electricity": 60730,
+     "id": "d1",
+     "internet": 50353,
+     "pm25": 24.9,
+     "population": 69418,
+     "region": "R1"
+    },
+    {
+     "electricity": 25974,
+     "id": "d2",
+     "internet": 14850,
+     "pm25": 26.1,
+     "population": 28486,
+     "region": "R1"
+    },
+    {
+     "electricity": 60322,
+     "id": "d3",
+     "internet": 40851,
+     "pm25": 32.0,
+     "population": 69631,
+     "region": "R1"
+    },
+    {
+     "electricity": 11373,
+     "id": "d4",
+     "internet": 9103,
+     "pm25": null,
+     "population": 12062,
+     "region": "R1"
+    },
+    {
+     "electricity": 8670,
+     "id": "d5",
+     "internet": 5278,
+     "pm25": 8.8,
+     "population": 8899,
+     "region": "R1"
+    },
+    {
+     "electricity": 8225,
+     "id": "d6",
+     "internet": 4460,
+     "pm25": 29.9,
+     "population": 8391,
+     "region": "R1"
+    },
+    {
+     "electricity": 12103,
+     "id": "d7",
+     "internet": 7052,
+     "pm25": 22.5,
+     "population": 12166,
+     "region": "R1"
+    },
+    {
+     "electricity": 43758,
+     "id": "d8",
+     "internet": 34505,
+     "pm25": 31.3,
+     "population": 48049,
+     "region": "R1"
+    },
+    {
+     "electricity": null,
+     "id": "d9",
+     "internet": 43484,
+     "pm25": null,
+     "population": 60140,
+     "region": "R1"
+    },
+    {
+     "electricity": null,
+     "id": "d10",
+     "internet": 9502,
+     "pm25": 23.0,
+     "population": 10986,
+     "region": "R1"
+    }
+   ],
+   "regions": []
+  },
+  "seed": 0,
+  "statement": "Each district has a population, the population with access to electricity, the individuals using the internet and the annual mean PM2.5 concentration (ug/m3); any of the last three may be null. Use these definitions, which simplify the official ones: 7.1.1 = 100 * sum(electricity) / sum(population); 17.8.1 = 100 * sum(internet users) / sum(population); 11.6.2 = sum(population * PM2.5) / sum(population). For each indicator, a district with a null value is left out of both numerator and denominator. Compute the indicators for the municipality and for each region listed. Round to 2 decimals. Answer as JSON: {\"municipality\": {indicator: value}, \"regions\": {region id: {indicator: value}}}.",
+  "task_id": "F5-L2-58a9851891cc"
+ },
+ "title": "Agenda 2030 indicators from district data with missing values",
+ "verdict": {
+  "passed": true,
+  "reason": "ok",
+  "verifier": "suite F5"
+ }
+}
