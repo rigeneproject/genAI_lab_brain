@@ -1,0 +1,58 @@
+{
+ "input": {
+  "F1": {
+   "changed": 1068,
+   "detected": 1068,
+   "missed_by_param": {}
+  },
+  "F6": {
+   "changed": 3780,
+   "detected": 3529,
+   "missed_by_param": {
+    "mh in BRUS": 251
+   }
+  },
+  "F7": {
+   "changed": 11266,
+   "detected": 8331,
+   "missed_by_param": {
+    "p_gw in NET": 716,
+    "emb in PAY": 595,
+    "emb in LIFE": 400,
+    "p_node in NET": 224,
+    "ef_el in NET": 200,
+    "net in PAY": 601,
+    "N in NET": 199
+   }
+  },
+  "F8": {
+   "changed": 3203,
+   "detected": 3136,
+   "missed_by_param": {
+    "p in PS": 67
+   }
+  }
+ },
+ "value": {
+  "F1": {
+   "changed": 540,
+   "detected": 540,
+   "missed": []
+  },
+  "F6": {
+   "changed": 630,
+   "detected": 630,
+   "missed": []
+  },
+  "F7": {
+   "changed": 2544,
+   "detected": 2544,
+   "missed": []
+  },
+  "F8": {
+   "changed": 1790,
+   "detected": 1790,
+   "missed": []
+  }
+ }
+}

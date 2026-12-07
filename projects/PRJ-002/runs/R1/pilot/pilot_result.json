@@ -1,0 +1,257 @@
+{
+ "T": {
+  "q1_correct": 12,
+  "errors_flagged": 6,
+  "errors_flagged_right_line": 6,
+  "false_alarms": 0,
+  "rows": [
+   {
+    "id": "M01",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M02",
+    "q1_ok": true,
+    "q2": "t1",
+    "truth": "t1"
+   },
+   {
+    "id": "M03",
+    "q1_ok": true,
+    "q2": "P_s3",
+    "truth": "P_s3"
+   },
+   {
+    "id": "M04",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M05",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M06",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M07",
+    "q1_ok": true,
+    "q2": "E",
+    "truth": "E"
+   },
+   {
+    "id": "M08",
+    "q1_ok": true,
+    "q2": "C_s1",
+    "truth": "C_s1"
+   },
+   {
+    "id": "M09",
+    "q1_ok": true,
+    "q2": "Q",
+    "truth": "Q"
+   },
+   {
+    "id": "M10",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M11",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M12",
+    "q1_ok": true,
+    "q2": "t1",
+    "truth": "t1"
+   }
+  ]
+ },
+ "F": {
+  "q1_correct": 12,
+  "errors_flagged": 6,
+  "errors_flagged_right_line": 6,
+  "false_alarms": 0,
+  "rows": [
+   {
+    "id": "M01",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M02",
+    "q1_ok": true,
+    "q2": "t1",
+    "truth": "t1"
+   },
+   {
+    "id": "M03",
+    "q1_ok": true,
+    "q2": "P_s3",
+    "truth": "P_s3"
+   },
+   {
+    "id": "M04",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M05",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M06",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M07",
+    "q1_ok": true,
+    "q2": "E",
+    "truth": "E"
+   },
+   {
+    "id": "M08",
+    "q1_ok": true,
+    "q2": "C_s1",
+    "truth": "C_s1"
+   },
+   {
+    "id": "M09",
+    "q1_ok": true,
+    "q2": "Q",
+    "truth": "Q"
+   },
+   {
+    "id": "M10",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M11",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M12",
+    "q1_ok": true,
+    "q2": "t1",
+    "truth": "t1"
+   }
+  ]
+ },
+ "S2": {
+  "q1_correct": 12,
+  "errors_flagged": 6,
+  "errors_flagged_right_line": 6,
+  "false_alarms": 0,
+  "rows": [
+   {
+    "id": "M01",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M02",
+    "q1_ok": true,
+    "q2": "t1",
+    "truth": "t1"
+   },
+   {
+    "id": "M03",
+    "q1_ok": true,
+    "q2": "P_s3",
+    "truth": "P_s3"
+   },
+   {
+    "id": "M04",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M05",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M06",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M07",
+    "q1_ok": true,
+    "q2": "E",
+    "truth": "E"
+   },
+   {
+    "id": "M08",
+    "q1_ok": true,
+    "q2": "C_s1",
+    "truth": "C_s1"
+   },
+   {
+    "id": "M09",
+    "q1_ok": true,
+    "q2": "Q",
+    "truth": "Q"
+   },
+   {
+    "id": "M10",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M11",
+    "q1_ok": true,
+    "q2": "consistent",
+    "truth": "consistent"
+   },
+   {
+    "id": "M12",
+    "q1_ok": true,
+    "q2": "t1",
+    "truth": "t1"
+   }
+  ]
+ },
+ "code_checker_S2": {
+  "errors_flagged": 6,
+  "errors_flagged_right_line": 6,
+  "false_alarms": 0
+ },
+ "packet_tokens_o200k": {
+  "T": 9167,
+  "F": 7439,
+  "S2": 5404
+ },
+ "expectations_met": {
+  "E-P1": true,
+  "E-P2": false,
+  "E-P3": true
+ }
+}

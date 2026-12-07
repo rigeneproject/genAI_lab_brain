@@ -1,0 +1,781 @@
+{
+ "run": "PRJ-002/R1",
+ "corpus": {
+  "families": [
+   "F1",
+   "F6",
+   "F7",
+   "F8"
+  ],
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "admission_messages": 720,
+  "evaluation_messages": 720
+ },
+ "expectations_met": {
+  "E-A1": true,
+  "E-A2": true,
+  "E-A3": true,
+  "E-A4": true,
+  "E-B1": true,
+  "E-B2": true,
+  "E-B3": true,
+  "E-C1": true,
+  "E-C2": true,
+  "E-C3": false,
+  "E-C4": true,
+  "E-D1": false,
+  "E-D2": true,
+  "E-D3": true,
+  "E-D4": false,
+  "E-D5": true,
+  "E-D6": false
+ },
+ "A_tokens": {
+  "cl100k_base": {
+   "median_ratio_to_T": {
+    "T": 1.0,
+    "F": 0.741,
+    "S1": 0.504,
+    "S2": 0.345,
+    "C": 1.4,
+    "M": 5.805
+   },
+   "aggregate_ratio_to_T": {
+    "T": 1.0,
+    "F": 0.739,
+    "S1": 0.58,
+    "S2": 0.342,
+    "C": 1.385,
+    "M": 5.764
+   },
+   "median_tokens": {
+    "T": 609.0,
+    "F": 451.5,
+    "S1": 294.0,
+    "S2": 189.0,
+    "C": 856.0,
+    "M": 3497.0
+   },
+   "median_ratio_by_family": {
+    "F1": {
+     "T": 1.0,
+     "F": 0.744,
+     "S1": 0.482,
+     "S2": 0.356,
+     "C": 1.427,
+     "M": 6.427
+    },
+    "F6": {
+     "T": 1.0,
+     "F": 0.796,
+     "S1": 0.423,
+     "S2": 0.253,
+     "C": 1.39,
+     "M": 5.707
+    },
+    "F7": {
+     "T": 1.0,
+     "F": 0.74,
+     "S1": 0.669,
+     "S2": 0.345,
+     "C": 1.362,
+     "M": 5.647
+    },
+    "F8": {
+     "T": 1.0,
+     "F": 0.691,
+     "S1": 0.547,
+     "S2": 0.389,
+     "C": 1.417,
+     "M": 5.781
+    }
+   }
+  },
+  "o200k_base": {
+   "median_ratio_to_T": {
+    "T": 1.0,
+    "F": 0.751,
+    "S1": 0.506,
+    "S2": 0.345,
+    "C": 1.42,
+    "M": 5.817
+   },
+   "aggregate_ratio_to_T": {
+    "T": 1.0,
+    "F": 0.745,
+    "S1": 0.586,
+    "S2": 0.342,
+    "C": 1.395,
+    "M": 5.798
+   },
+   "median_tokens": {
+    "T": 608.5,
+    "F": 450.5,
+    "S1": 294.0,
+    "S2": 189.0,
+    "C": 865.0,
+    "M": 3497.0
+   },
+   "median_ratio_by_family": {
+    "F1": {
+     "T": 1.0,
+     "F": 0.752,
+     "S1": 0.49,
+     "S2": 0.356,
+     "C": 1.438,
+     "M": 6.49
+    },
+    "F6": {
+     "T": 1.0,
+     "F": 0.797,
+     "S1": 0.424,
+     "S2": 0.251,
+     "C": 1.383,
+     "M": 5.717
+    },
+    "F7": {
+     "T": 1.0,
+     "F": 0.75,
+     "S1": 0.679,
+     "S2": 0.345,
+     "C": 1.363,
+     "M": 5.701
+    },
+    "F8": {
+     "T": 1.0,
+     "F": 0.688,
+     "S1": 0.547,
+     "S2": 0.389,
+     "C": 1.457,
+     "M": 5.781
+    }
+   }
+  }
+ },
+ "B_costs": {
+  "glossary_tokens_full": {
+   "S1": 745,
+   "S2": 794
+  },
+  "glossary_tokens_per_family": {
+   "S1/F1": 371,
+   "S1/F6": 380,
+   "S1/F7": 428,
+   "S1/F8": 316,
+   "S2/F1": 420,
+   "S2/F6": 429,
+   "S2/F7": 477,
+   "S2/F8": 365
+  },
+  "mean_cost_ratio_to_T": {
+   "m=1 F glossary=full cached=False": 0.747,
+   "m=1 F glossary=full cached=True": 0.747,
+   "m=1 F glossary=family cached=False": 0.746,
+   "m=1 F glossary=family cached=True": 0.748,
+   "m=1 S1 glossary=full cached=False": 1.433,
+   "m=1 S1 glossary=full cached=True": 1.639,
+   "m=1 S1 glossary=family cached=False": 0.975,
+   "m=1 S1 glossary=family cached=True": 1.082,
+   "m=1 S2 glossary=full cached=False": 1.311,
+   "m=1 S2 glossary=full cached=True": 1.535,
+   "m=1 S2 glossary=family cached=False": 0.859,
+   "m=1 S2 glossary=family cached=True": 0.965,
+   "m=2 F glossary=full cached=False": 0.745,
+   "m=2 F glossary=full cached=True": 0.745,
+   "m=2 F glossary=family cached=False": 0.748,
+   "m=2 F glossary=family cached=True": 0.744,
+   "m=2 S1 glossary=full cached=False": 1.363,
+   "m=2 S1 glossary=full cached=True": 1.077,
+   "m=2 S1 glossary=family cached=False": 0.964,
+   "m=2 S1 glossary=family cached=True": 0.827,
+   "m=2 S2 glossary=full cached=False": 1.173,
+   "m=2 S2 glossary=full cached=True": 0.912,
+   "m=2 S2 glossary=family cached=False": 0.815,
+   "m=2 S2 glossary=family cached=True": 0.659,
+   "m=5 F glossary=full cached=False": 0.746,
+   "m=5 F glossary=full cached=True": 0.745,
+   "m=5 F glossary=family cached=False": 0.743,
+   "m=5 F glossary=family cached=True": 0.744,
+   "m=5 S1 glossary=full cached=False": 1.276,
+   "m=5 S1 glossary=full cached=True": 0.801,
+   "m=5 S1 glossary=family cached=False": 0.961,
+   "m=5 S1 glossary=family cached=True": 0.674,
+   "m=5 S2 glossary=full cached=False": 1.075,
+   "m=5 S2 glossary=full cached=True": 0.587,
+   "m=5 S2 glossary=family cached=False": 0.82,
+   "m=5 S2 glossary=family cached=True": 0.488,
+   "m=20 F glossary=full cached=False": 0.745,
+   "m=20 F glossary=full cached=True": 0.744,
+   "m=20 F glossary=family cached=False": 0.749,
+   "m=20 F glossary=family cached=True": 0.748,
+   "m=20 S1 glossary=full cached=False": 1.24,
+   "m=20 S1 glossary=full cached=True": 0.684,
+   "m=20 S1 glossary=family cached=False": 0.953,
+   "m=20 S1 glossary=family cached=True": 0.606,
+   "m=20 S2 glossary=full cached=False": 1.04,
+   "m=20 S2 glossary=full cached=True": 0.452,
+   "m=20 S2 glossary=family cached=False": 0.842,
+   "m=20 S2 glossary=family cached=True": 0.413
+  }
+ },
+ "C_admission": {
+  "admitted": [
+   "BRUS",
+   "NET",
+   "REF",
+   "CR",
+   "EMB",
+   "LIFE",
+   "PAY",
+   "PS",
+   "Z1",
+   "EXPR",
+   "HP",
+   "A2",
+   "A1",
+   "HEAT",
+   "C6",
+   "C7",
+   "C1"
+  ],
+  "rejected": [
+   "ARRH",
+   "BOILER",
+   "LOGIST",
+   "PHOTON",
+   "C8",
+   "and",
+   "emissions",
+   "kilograms",
+   "of",
+   "per",
+   "the",
+   "with",
+   "year"
+  ],
+  "trace": [
+   {
+    "step": 0,
+    "J": 532397
+   },
+   {
+    "step": 1,
+    "added": "BRUS",
+    "J": 505037
+   },
+   {
+    "step": 2,
+    "added": "NET",
+    "J": 480017
+   },
+   {
+    "step": 3,
+    "added": "REF",
+    "J": 421247
+   },
+   {
+    "step": 4,
+    "added": "CR",
+    "J": 385407
+   },
+   {
+    "step": 5,
+    "added": "EMB",
+    "J": 356067
+   },
+   {
+    "step": 6,
+    "added": "LIFE",
+    "J": 335520
+   },
+   {
+    "step": 7,
+    "added": "PAY",
+    "J": 317152
+   },
+   {
+    "step": 8,
+    "added": "PS",
+    "J": 301196
+   },
+   {
+    "step": 9,
+    "added": "Z1",
+    "J": 287426
+   },
+   {
+    "step": 10,
+    "added": "EXPR",
+    "J": 276584
+   },
+   {
+    "step": 11,
+    "added": "HP",
+    "J": 268752
+   },
+   {
+    "step": 12,
+    "added": "A2",
+    "J": 261912
+   },
+   {
+    "step": 13,
+    "added": "A1",
+    "J": 255702
+   },
+   {
+    "step": 14,
+    "added": "HEAT",
+    "J": 249552
+   },
+   {
+    "step": 15,
+    "added": "C6",
+    "J": 248382
+   },
+   {
+    "step": 16,
+    "added": "C7",
+    "J": 247662
+   },
+   {
+    "step": 17,
+    "added": "C1",
+    "J": 247392
+   }
+  ],
+  "marginal_tokens_if_removed": {
+   "BRUS": 52740,
+   "NET": 71190,
+   "REF": 125142,
+   "CR": 35840,
+   "EMB": 29340,
+   "LIFE": 20547,
+   "PAY": 18368,
+   "PS": 15956,
+   "Z1": 13860,
+   "EXPR": 10842,
+   "HP": 7832,
+   "A2": 6840,
+   "A1": 6210,
+   "HEAT": 6150,
+   "C6": 1170,
+   "C7": 720,
+   "C1": 270
+  },
+  "evaluation_sessions": 90,
+  "evaluation_total_tokens_o200k": {
+   "none": 532452,
+   "all": 265232,
+   "admitted": 247202,
+   "random_same_size_median": 460309.5,
+   "random_same_size_min": 351813,
+   "admitted_cl100k": 248344,
+   "none_cl100k": 535602,
+   "all_cl100k": 266366
+  }
+ },
+ "D_detection": {
+  "clean": {
+   "S1": {
+    "messages": 720,
+    "with_a_failure": 8
+   },
+   "S2": {
+    "messages": 720,
+    "with_a_failure": 12
+   }
+  },
+  "corruptions": {
+   "S1/value": {
+    "n": 720,
+    "detected": 714,
+    "rate": 0.9917,
+    "first_failure_category": {
+     "mismatch": 714
+    },
+    "not_applicable": 0,
+    "by_variant": {
+     "delta=+0.02": {
+      "n": 101,
+      "detected": 101
+     },
+     "delta=+0.05": {
+      "n": 123,
+      "detected": 123
+     },
+     "delta=+0.10": {
+      "n": 125,
+      "detected": 122
+     },
+     "delta=-0.02": {
+      "n": 130,
+      "detected": 129
+     },
+     "delta=-0.05": {
+      "n": 109,
+      "detected": 109
+     },
+     "delta=-0.10": {
+      "n": 132,
+      "detected": 130
+     }
+    }
+   },
+   "S1/unit": {
+    "n": 720,
+    "detected": 720,
+    "rate": 1.0,
+    "first_failure_category": {
+     "dimension": 720
+    },
+    "not_applicable": 0,
+    "by_variant": {
+     "all": {
+      "n": 720,
+      "detected": 720
+     }
+    }
+   },
+   "S1/input": {
+    "n": 719,
+    "detected": 670,
+    "rate": 0.9318,
+    "first_failure_category": {
+     "mismatch": 670
+    },
+    "not_applicable": 1,
+    "by_variant": {
+     "literal": {
+      "n": 719,
+      "detected": 670
+     }
+    }
+   },
+   "S1/entry": {
+    "n": 720,
+    "detected": 720,
+    "rate": 1.0,
+    "first_failure_category": {
+     "language": 720
+    },
+    "not_applicable": 0,
+    "by_variant": {
+     "all": {
+      "n": 720,
+      "detected": 720
+     }
+    }
+   },
+   "S2/value": {
+    "n": 720,
+    "detected": 719,
+    "rate": 0.9986,
+    "first_failure_category": {
+     "mismatch": 715,
+     "language": 4
+    },
+    "not_applicable": 0,
+    "by_variant": {
+     "delta=+0.02": {
+      "n": 138,
+      "detected": 138
+     },
+     "delta=+0.05": {
+      "n": 117,
+      "detected": 117
+     },
+     "delta=+0.10": {
+      "n": 120,
+      "detected": 119
+     },
+     "delta=-0.02": {
+      "n": 100,
+      "detected": 100
+     },
+     "delta=-0.05": {
+      "n": 114,
+      "detected": 114
+     },
+     "delta=-0.10": {
+      "n": 131,
+      "detected": 131
+     }
+    }
+   },
+   "S2/unit": {
+    "n": 720,
+    "detected": 720,
+    "rate": 1.0,
+    "first_failure_category": {
+     "dimension": 715,
+     "mismatch": 1,
+     "language": 4
+    },
+    "not_applicable": 0,
+    "by_variant": {
+     "all": {
+      "n": 720,
+      "detected": 720
+     }
+    }
+   },
+   "S2/input": {
+    "n": 540,
+    "detected": 527,
+    "rate": 0.9759,
+    "first_failure_category": {
+     "mismatch": 486,
+     "language": 41
+    },
+    "not_applicable": 180,
+    "by_variant": {
+     "literal": {
+      "n": 17,
+      "detected": 17
+     },
+     "reference": {
+      "n": 523,
+      "detected": 510
+     }
+    }
+   },
+   "S2/entry": {
+    "n": 720,
+    "detected": 720,
+    "rate": 1.0,
+    "first_failure_category": {
+     "language": 693,
+     "dimension": 27
+    },
+    "not_applicable": 0,
+    "by_variant": {
+     "all": {
+      "n": 720,
+      "detected": 720
+     }
+    }
+   }
+  },
+  "glossary": [
+   {
+    "entry": "PHOTON",
+    "mutation": "first / to *",
+    "formula": "hc*lam",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first * to /",
+    "formula": "Eg + hb2m/pi**2/R**2*(1/me + 1/mh) - 1.786*ke/(eps*R)",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first + to -",
+    "formula": "Eg - hb2m*pi**2/R**2*(1/me + 1/mh) - 1.786*ke/(eps*R)",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first - to +",
+    "formula": "Eg + hb2m*pi**2/R**2*(1/me + 1/mh) + 1.786*ke/(eps*R)",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "drop a square",
+    "formula": "Eg + hb2m*pi/R**2*(1/me + 1/mh) - 1.786*ke/(eps*R)",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first / to *",
+    "formula": "Eg + hb2m*pi**2*R**2*(1/me + 1/mh) - 1.786*ke/(eps*R)",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "constant changed",
+    "formula": "Eg + hb2m*pi**2/R**2*(1/me + 1/mh) - 1.965*ke/(eps*R)",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "first * to /",
+    "formula": "(H0 - dHs)/HDD*24[h/day]",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "first - to +",
+    "formula": "(H0 + dHs)*HDD*24[h/day]",
+    "caught": "by messages",
+    "messages_failing": "49 of 60"
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "first / to *",
+    "formula": "(H0 - dHs)*HDD*24[h*day]",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "constant changed",
+    "formula": "(H0 - dHs)*HDD*31[h/day]",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "BOILER",
+    "mutation": "first * to /",
+    "formula": "Q/eff/ef",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "BOILER",
+    "mutation": "first / to *",
+    "formula": "Q*eff*ef",
+    "caught": "by messages",
+    "messages_failing": "4 of 4"
+   },
+   {
+    "entry": "HP",
+    "mutation": "first * to /",
+    "formula": "Q/cop/ef",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "HP",
+    "mutation": "first / to *",
+    "formula": "Q*cop*ef",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "EMB",
+    "mutation": "first * to /",
+    "formula": "N/emb_node + emb_gw",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "EMB",
+    "mutation": "first + to -",
+    "formula": "N*emb_node - emb_gw",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "NET",
+    "mutation": "first * to /",
+    "formula": "s/Q*ef_q - (N*p_node + p_gw)*8760[h/yr]*ef_el",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "NET",
+    "mutation": "first + to -",
+    "formula": "s*Q*ef_q - (N*p_node - p_gw)*8760[h/yr]*ef_el",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "NET",
+    "mutation": "first - to +",
+    "formula": "s*Q*ef_q + (N*p_node + p_gw)*8760[h/yr]*ef_el",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "NET",
+    "mutation": "first / to *",
+    "formula": "s*Q*ef_q - (N*p_node + p_gw)*8760[h*yr]*ef_el",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "NET",
+    "mutation": "constant changed",
+    "formula": "s*Q*ef_q - (N*p_node + p_gw)*8767[h/yr]*ef_el",
+    "caught": "by messages",
+    "messages_failing": "8 of 60"
+   },
+   {
+    "entry": "PAY",
+    "mutation": "first / to *",
+    "formula": "emb*net",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "LIFE",
+    "mutation": "first * to /",
+    "formula": "net/L - emb",
+    "caught": "at load (dimension)"
+   },
+   {
+    "entry": "LIFE",
+    "mutation": "first - to +",
+    "formula": "net*L + emb",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "PS",
+    "mutation": "first * to /",
+    "formula": "1 - (1 - p)/*K",
+    "caught": "at load (SyntaxError)"
+   },
+   {
+    "entry": "PS",
+    "mutation": "first - to +",
+    "formula": "1 + (1 - p)**K",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "CR",
+    "mutation": "first * to /",
+    "formula": "(c + v)/(1 - (1 - p)**K)/p",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "CR",
+    "mutation": "first + to -",
+    "formula": "(c - v)*(1 - (1 - p)**K)/p",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "CR",
+    "mutation": "first - to +",
+    "formula": "(c + v)*(1 + (1 - p)**K)/p",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   },
+   {
+    "entry": "CR",
+    "mutation": "first / to *",
+    "formula": "(c + v)*(1 - (1 - p)**K)*p",
+    "caught": "by messages",
+    "messages_failing": "60 of 60"
+   }
+  ],
+  "glossary_summary": {
+   "mutations": 31,
+   "caught_at_load": 12,
+   "caught_total": 31
+  }
+ },
+ "seconds": 51.5
+}
