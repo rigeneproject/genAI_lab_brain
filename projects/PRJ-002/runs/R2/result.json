@@ -1,0 +1,353 @@
+{
+ "clean": {
+  "S2_flagged": 0,
+  "S2_suite_accepts": 720,
+  "S1_strict_flagged": 720,
+  "S1_strict_flagged_only_language": 720,
+  "messages": 720
+ },
+ "corruption": {
+  "value": {
+   "n": 720,
+   "detected": 720,
+   "by_variant": {
+    "all": [
+     720,
+     720
+    ]
+   }
+  },
+  "unit": {
+   "n": 720,
+   "detected": 720,
+   "by_variant": {
+    "all": [
+     720,
+     720
+    ]
+   }
+  },
+  "input": {
+   "n": 540,
+   "detected": 531,
+   "by_variant": {
+    "literal": [
+     16,
+     16
+    ],
+    "reference": [
+     524,
+     515
+    ]
+   }
+  },
+  "entry": {
+   "n": 720,
+   "detected": 720,
+   "by_variant": {
+    "all": [
+     720,
+     720
+    ]
+   }
+  }
+ },
+ "decision": {
+  "n": 540,
+  "checker_alone": 0,
+  "checker_plus_suite": 540
+ },
+ "oracle": {
+  "clean_admissible": 13,
+  "clean_entries": 13,
+  "clean_failures": {},
+  "mutations": 31,
+  "at_load": 12,
+  "by_gate": 19,
+  "admitted": 0,
+  "rows": [
+   {
+    "entry": "PHOTON",
+    "mutation": "first / to *",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first * to /",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'R': 3.2664, 'Eg': 2.169, 'me': 0.2858, 'mh': 0.7235, 'eps': 7.1373}: 2.06046 vs 2.23071"
+    ]
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first + to -",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'R': 3.2664, 'Eg': 2.169, 'me': 0.2858, 'mh': 0.7235, 'eps': 7.1373}: 1.88668 vs 2.23071"
+    ]
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first - to +",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'R': 3.2664, 'Eg': 2.169, 'me': 0.2858, 'mh': 0.7235, 'eps': 7.1373}: 2.45134 vs 2.23071"
+    ]
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "drop a square",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'R': 3.2664, 'Eg': 2.169, 'me': 0.2858, 'mh': 0.7235, 'eps': 7.1373}: 2.11345 vs 2.23071"
+    ]
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "first / to *",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "BRUS",
+    "mutation": "constant changed",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'R': 3.2664, 'Eg': 2.169, 'me': 0.2858, 'mh': 0.7235, 'eps': 7.1373}: 2.21965 vs 2.23071"
+    ]
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "first * to /",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "first - to +",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'H0': 276.0689, 'dHs': 82.4898, 'HDD': 1960.1515}: 16867.9 vs 9106.67"
+    ]
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "first / to *",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "HEAT",
+    "mutation": "constant changed",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'H0': 276.0689, 'dHs': 82.4898, 'HDD': 1960.1515}: 11762.8 vs 9106.67"
+    ]
+   },
+   {
+    "entry": "BOILER",
+    "mutation": "first * to /",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "BOILER",
+    "mutation": "first / to *",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'Q': 26684.8127, 'eff': 0.9186, 'ef': 0.2669}: 6541.48 vs 7752.18"
+    ]
+   },
+   {
+    "entry": "HP",
+    "mutation": "first * to /",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "HP",
+    "mutation": "first / to *",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'Q': 77626.4558, 'cop': 2.3622, 'ef': 0.4395}: 80591.6 vs 14442.6"
+    ]
+   },
+   {
+    "entry": "EMB",
+    "mutation": "first * to /",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "EMB",
+    "mutation": "first + to -",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'N': 190, 'emb_node': 5.9023, 'emb_gw': 87.8346}: 1033.59 vs 1209.26"
+    ]
+   },
+   {
+    "entry": "NET",
+    "mutation": "first * to /",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "NET",
+    "mutation": "first + to -",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'s': 0.1579, 'Q': 620328.3041, 'ef_q': 0.2442, 'N': 318, 'p_node': 0.3345, 'p_gw': 3.5842, 'ef_el': 0.4107}: 23545.4 vs 23519.6"
+    ]
+   },
+   {
+    "entry": "NET",
+    "mutation": "first - to +",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'s': 0.1579, 'Q': 620328.3041, 'ef_q': 0.2442, 'N': 318, 'p_node': 0.3345, 'p_gw': 3.5842, 'ef_el': 0.4107}: 24310.7 vs 23519.6"
+    ]
+   },
+   {
+    "entry": "NET",
+    "mutation": "first / to *",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "NET",
+    "mutation": "constant changed",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'s': 0.1579, 'Q': 620328.3041, 'ef_q': 0.2442, 'N': 318, 'p_node': 0.3345, 'p_gw': 3.5842, 'ef_el': 0.4107}: 23519.3 vs 23519.6"
+    ]
+   },
+   {
+    "entry": "PAY",
+    "mutation": "first / to *",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "LIFE",
+    "mutation": "first * to /",
+    "rejected": "at load (DimensionError)"
+   },
+   {
+    "entry": "LIFE",
+    "mutation": "first - to +",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'net': 36287.7636, 'L': 7, 'emb': 1188.1813}: 255203 vs 252826"
+    ]
+   },
+   {
+    "entry": "PS",
+    "mutation": "first * to /",
+    "rejected": "at load (SyntaxError)"
+   },
+   {
+    "entry": "PS",
+    "mutation": "first - to +",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'p': 0.9398, 'K': 3}: 1.00022 vs 0.999781"
+    ]
+   },
+   {
+    "entry": "CR",
+    "mutation": "first * to /",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'p': 0.7729, 'c': 4.6478, 'v': 0.2305, 'K': 3}: 6.38683 vs 6.23803"
+    ]
+   },
+   {
+    "entry": "CR",
+    "mutation": "first + to -",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'p': 0.7729, 'c': 4.6478, 'v': 0.2305, 'K': 3}: 5.64847 vs 6.23803"
+    ]
+   },
+   {
+    "entry": "CR",
+    "mutation": "first - to +",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'p': 0.7729, 'c': 4.6478, 'v': 0.2305, 'K': 3}: 6.38595 vs 6.23803"
+    ]
+   },
+   {
+    "entry": "CR",
+    "mutation": "first / to *",
+    "rejected": "by the gate",
+    "gate_reason": [
+     "differs from the oracle at {'p': 0.7729, 'c': 4.6478, 'v': 0.2305, 'K': 3}: 3.72615 vs 6.23803"
+    ]
+   }
+  ]
+ },
+ "hostile": {
+  "inputs": 16,
+  "crashes": 0,
+  "rejected": 16
+ },
+ "tokens": {
+  "S2_over_T_median_guard0": 0.345,
+  "S2_over_T_median_guard1": 0.352
+ },
+ "tolerance": {
+  "a": {
+   "floor": 0.0002,
+   "binding": "declared",
+   "guard": 0,
+   "false_alarms_of_720": 0,
+   "false_alarms_by_family": {},
+   "input_changes": 6434,
+   "detected": 5388,
+   "rate": 0.8374
+  },
+  "b": {
+   "floor": 0.0,
+   "binding": "declared",
+   "guard": 0,
+   "false_alarms_of_720": 27,
+   "false_alarms_by_family": {
+    "F6": 27
+   },
+   "input_changes": 6434,
+   "detected": 6044,
+   "rate": 0.9394
+  },
+  "c": {
+   "floor": 0.0,
+   "binding": "recomputed",
+   "guard": 0,
+   "false_alarms_of_720": 27,
+   "false_alarms_by_family": {
+    "F6": 27
+   },
+   "input_changes": 6434,
+   "detected": 6044,
+   "rate": 0.9394
+  },
+  "d": {
+   "floor": 0.0,
+   "binding": "declared",
+   "guard": 1,
+   "false_alarms_of_720": 113,
+   "false_alarms_by_family": {
+    "F6": 113
+   },
+   "input_changes": 6434,
+   "detected": 6353,
+   "rate": 0.9874
+  }
+ },
+ "expectations_met": {
+  "E-R2-1": true,
+  "E-R2-2": true,
+  "E-R2-3": true,
+  "E-R2-4": true,
+  "E-R2-5": true,
+  "E-R2-6": true,
+  "E-R2-7": true,
+  "E-R2-8": true,
+  "E-R2-9": true,
+  "E-R2-10": true,
+  "E-R2-11": true
+ }
+}
