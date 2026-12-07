@@ -14,5 +14,9 @@ authors = [
 license = { text = "MIT" }
 dependencies = []
 
+[project.optional-dependencies]
+# Ed25519 founder keys for SIK (charter decision D8); everything else is standard library.
+ed25519 = ["cryptography>=42"]
+
 [tool.setuptools.packages.find]
 include = ["lab*", "evals*", "core*", "candidates*", "sik*", "transport*"]
