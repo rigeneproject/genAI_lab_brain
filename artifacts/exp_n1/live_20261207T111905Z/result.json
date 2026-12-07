@@ -1,0 +1,52 @@
+{
+  "study_id": "EXP-N1",
+  "mode": "live",
+  "prereg_sha256": "57b48067b4328b17e7216280c52c4290125c4255415393e67ca004bf950caa05",
+  "started_utc": "2026-12-07T11:19:05.704132+00:00",
+  "finished_utc": "2026-12-07T11:19:07.127136+00:00",
+  "probes": "26 run, 0 failures, 0 errors",
+  "contacts": [
+    {
+      "url": "https://test.mosquitto.org/",
+      "status": 200
+    },
+    {
+      "endpoint": "mqtts://test.mosquitto.org:8886",
+      "host": "test.mosquitto.org",
+      "port": 8886,
+      "tls": true,
+      "ts": 1796642346.750219
+    }
+  ],
+  "metrics": {
+    "messages": 27,
+    "owned_received": 20,
+    "anon_received": 7,
+    "anon_depth1_refusal": "provenance P0 below P1",
+    "anon_max_cap_depth": 0,
+    "perception_from_anon": 0,
+    "perception_written": 20,
+    "belief_deltas": 0,
+    "belief_unchanged": true,
+    "perception_restored": true,
+    "owned_status_after_revoke": "revoked",
+    "audit": {
+      "ok": true,
+      "chain_ok": true,
+      "live": 4,
+      "replayed": 4
+    }
+  },
+  "replay_identical": true,
+  "ledger_entries": 59,
+  "ledger_head": "2ece3782c25c8ba2e85c4acb04cbee8208f29e28b0b06724c9115fa7f45a697a",
+  "checks": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": true
+  },
+  "verdict": "PASS"
+}

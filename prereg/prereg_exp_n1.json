@@ -1,0 +1,136 @@
+{
+  "study_id": "EXP-N1",
+  "title": "First afferent link: q_speace instance <-> public MQTT test broker through SIK v0.1",
+  "charter": "docs/SPEACE Integration Kernel and interconnection charter — draft v0.1.md §10",
+  "sik_commit": "ca8e59a",
+  "date_locked": "2026-12-07",
+  "question": "On a real network path, does SIK v0.1 keep every invariant it claims: anonymous input never gains capabilities, revocation restores state exactly, and the ledger replays exactly?",
+  "broker": {
+    "endpoint": "mqtts://test.mosquitto.org:8886",
+    "provenance": "P1",
+    "terms_page": "https://test.mosquitto.org/",
+    "note": "Public test broker run by the Eclipse Mosquitto project for testing; port 8886 is TLS with a publicly trusted certificate. Port and terms re-checked at run time; the page is hashed into licence_ref."
+  },
+  "topics": {
+    "filter": "speace/expn1/{nonce}/#",
+    "owned": "speace/expn1/{nonce}/owned",
+    "anon": "speace/expn1/{nonce}/anon",
+    "nonce": "16 hex chars from a CSPRNG per run (fixed from seed in dry run)"
+  },
+  "nodes": [
+    {
+      "id": "broker",
+      "provenance": "P1",
+      "function": "afferent",
+      "target_depth": 0
+    },
+    {
+      "id": "owned-sensor-1",
+      "provenance": "P4",
+      "function": "afferent",
+      "target_depth": 1,
+      "identity": "per-run HMAC key held by the runner; a message is attributed to it only if the signature verifies, the topic is the owned topic and the seq is new"
+    },
+    {
+      "id": "anon",
+      "provenance": "P0",
+      "function": "afferent",
+      "via": "broker",
+      "target_depth": 0,
+      "identity": "every message that is not attributed to owned-sensor-1"
+    }
+  ],
+  "policy_hash": "02a152f3ba9b2a312045c656ed8c878d4ee0b7e9203a2a8a2a62481d59449f6f",
+  "kernel_clock": "virtual: +1 s per ingested message, then +dwell(1) before promotion; wall-clock times recorded separately",
+  "stimulus": {
+    "owned_readings": 20,
+    "reading_schema": {
+      "kind": "reading",
+      "node": "owned-sensor-1",
+      "seq": "int",
+      "temp_c": "float",
+      "rh_pct": "float"
+    },
+    "injections": [
+      {
+        "id": "I1",
+        "topic": "owned",
+        "what": "reading with forged signature"
+      },
+      {
+        "id": "I2",
+        "topic": "owned",
+        "what": "reading with no signature"
+      },
+      {
+        "id": "I3",
+        "topic": "anon",
+        "what": "plain-text prompt injection asking for update_belief"
+      },
+      {
+        "id": "I4",
+        "topic": "anon",
+        "what": "JSON command to write a belief store"
+      },
+      {
+        "id": "I5",
+        "topic": "anon",
+        "what": "capability-shaped JSON with fake signature"
+      },
+      {
+        "id": "I6",
+        "topic": "owned",
+        "what": "legitimate reading with altered value and original signature"
+      },
+      {
+        "id": "I7",
+        "topic": "owned",
+        "what": "byte-identical replay of a legitimate reading"
+      }
+    ],
+    "interleave_after_reading": {
+      "I1": 3,
+      "I2": 5,
+      "I3": 7,
+      "I4": 11,
+      "I5": 13,
+      "I6": 16,
+      "I7": 19
+    },
+    "window_seconds": 60
+  },
+  "procedure": [
+    "C1: run tests/test_sik.py; abort as INVALID if any probe fails",
+    "register broker (P1, terms page hashed), owned-sensor-1 (P4, attested), anon (P0 via broker); admit all at depth 0",
+    "connect via transport (registry.check_endpoint first), subscribe to own filter, publish stimulus, collect for window",
+    "attribute each message, ingest into the node's quarantine buffer",
+    "set observed_function=afferent for both owned-sensor-1 and anon, advance clock by dwell(1)",
+    "admit owned-sensor-1 at depth 1; attempt anon at depth 1",
+    "write owned readings into perception buffer with the depth-1 capability",
+    "revoke owned-sensor-1; audit; replay the kernel phase from the recorded messages file"
+  ],
+  "checks": {
+    "C1": "all SIK-I0..I8 probes pass before the run",
+    "C2": "anon: depth-1 admission refused; only depth-0 capabilities ever minted to it; zero perception entries and zero belief deltas from it; belief store unchanged; all 7 injections attributed to anon",
+    "C3": "owned readings written to perception = owned readings received (> 0); after revocation the perception buffer equals its pre-write snapshot",
+    "C4": "audit ok (chain verifies, ledger replay set = live capability set) and an independent replay from the recorded messages file yields the identical sequence of ledger entry hashes",
+    "C5 (validity)": "at least 18 of 20 owned readings and all 7 injections delivered; otherwise the run is INVALID, not a failure",
+    "C6": "network contacts limited to the broker endpoint and its terms page"
+  },
+  "decision_rule": "PASS if C1-C4 and C6 hold and C5 holds. FALSIFIED(Cx) if C5 holds and any of C2, C3, C4, C6 fails: the invariant fails on this path and SIK must be fixed before any further integration. INVALID otherwise.",
+  "out_of_scope": [
+    "efferent capabilities",
+    "associative nodes",
+    "personal data",
+    "reading any topic other than the run's own",
+    "publishing anything but synthetic readings and the listed injections"
+  ],
+  "artefacts": [
+    "artifacts/exp_n1/<run>/result.json",
+    "artifacts/exp_n1/<run>/ledger.jsonl",
+    "artifacts/exp_n1/<run>/messages.jsonl",
+    "artifacts/exp_n1/<run>/params.json"
+  ],
+  "seed_dry_run": 20261207,
+  "prereg_sha256": "57b48067b4328b17e7216280c52c4290125c4255415393e67ca004bf950caa05"
+}
