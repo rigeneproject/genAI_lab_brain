@@ -15,4 +15,4 @@ license = { text = "MIT" }
 dependencies = []
 
 [tool.setuptools.packages.find]
-include = ["lab*", "evals*", "core*", "candidates*", "sik*"]
+include = ["lab*", "evals*", "core*", "candidates*", "sik*", "transport*"]

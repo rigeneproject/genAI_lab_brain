@@ -302,5 +302,5 @@ A controlled, preregistered test of the whole path with the least risk.
 
 1. ~~Founder decides `D0` and `D1`~~ — done (hybrid C; git-replicated signed log).
 2. ~~Translate §3–§5 into a Python reference module with the §8 probes as tests~~ — done: [`sik/`](../sik/) and [`tests/test_sik.py`](../tests/test_sik.py). Zero external dependencies; HMAC-SHA256 stands in for asymmetric signatures until an Ed25519 backend is added.
-3. Preregister and run `EXP-N1`.
+3. ~~Preregister `EXP-N1`~~ — done: [`prereg/prereg_exp_n1.json`](../prereg/prereg_exp_n1.json) (hash-locked), runner [`scripts/run_exp_n1.py`](../scripts/run_exp_n1.py), dry run `PASS`. ~~Run `EXP-N1`~~ — live run 2026-12-07 on `test.mosquitto.org:8886`: **`PASS`** (C1–C6 hold; artefacts in `artifacts/exp_n1/live_20261207T111905Z/`). Scope of the result: one instance, one broker, afferent depth ≤ 1, seven fixed injections; it does not test efferent or associative paths, concurrency, or an adaptive adversary.
 4. Port the module to `q_speace` and sibling repositories as a shared dependency.

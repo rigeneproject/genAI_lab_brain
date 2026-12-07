@@ -1,0 +1,8 @@
+{
+  "mode": "dry",
+  "nonce": "8342be65db65af36",
+  "owned_key": "bb0979e52bfaff353234142918ac1b0baa5d8ecdb447bac193a623cfe17d23a0",
+  "root_key": "f3c6454cb7e2f3c37c319db47d2c9339e0348b8f3166691bda003c905e39b592",
+  "kernel_secret": "8c6640280fbb054788075a6d1a88a7f5110dcdf58405c61fd90f8f1016a1c948",
+  "licence_sha256": "dry-run-no-fetch"
+}
