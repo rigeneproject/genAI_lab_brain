@@ -30,7 +30,7 @@ This decision shapes the identity registry and the protocol and is taken first.
 | **B. Federation of sibling systems** | Distinct `Self` per system; cooperation by mutual trust | Cross-system trust only; no shared `Self` | Heterogeneous swarm |
 | **C. Hybrid (proposed default)** | Option A inside each project (`q_speace` is one system with many instances); option B between projects and with third parties | Per-project replicated `Self`; federation treaties between projects | Both |
 
-**Proposed default: C**, pending founder decision. The rest of this draft is written so that it holds under C and degrades cleanly to A or B.
+**Decided: C** (founder, 7 December 2026). One replicated `Self` per project; federation treaties between projects and with third parties.
 
 ---
 
@@ -132,7 +132,7 @@ Every change to a belief store is a call `belief_update(source, store, delta)`:
 
 | Depth | Meaning | Afferent | Efferent | Associative | Regulatory | Minimum provenance |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| 0 | Observed, isolated | `read_world`, write to quarantine buffer · $\theta = 0.1$ | — | read outputs into quarantine · $\theta = 0.1$ | read ledger state · $\theta = 0.1$ | `P0` |
+| 0 | Observed, isolated | `read_world`, write to quarantine buffer · $\theta = 0.1$ | `observe_status` into quarantine, no actuation · $\theta = 0.1$ | read outputs into quarantine · $\theta = 0.1$ | read ledger state · $\theta = 0.1$ | `P0` |
 | 1 | Peripheral member | `write_perception_buffer` · $\theta = 0.3$ | `actuate(scoped)` with rate limit, physical bounds, reversible actions only · $\theta = 0.6$ | tool use on demand, outputs untrusted (`K10`) · $\theta = 0.3$ | `attest` on non-identity facts · $\theta = 0.6$ | afferent `P1`; efferent `P3` |
 | 2 | Cognitive contributor | — | non-reversible actuation, under founder envelope (`K11`, `T6`) · $\theta = 0.85$ | `propose_to_cognition` (proposes, never writes) · $\theta = 0.7$ | `vouch` for `P2` nodes · $\theta = 0.8$ | `P3` |
 | 3 | Belief writer | — | — | `update_belief` via §4.4 · $\theta = 0.9$ | — | `P4` (or `P3` with founder co-signature) |
@@ -155,7 +155,7 @@ Rules: the sensory periphery may be promiscuous; cognitive integration may not. 
 ### 6.2 Identity registry
 
 - Root key held offline by the founder; instance certificates signed by root or by a delegated issuer key with limited scope and lifetime.
-- `Self` records and instance certificates are published on a signed append-only log. **Open decision `D1`:** local signed log replicated by git, or anchoring hashes on a DLT. Proposed default: git-replicated signed log first, DLT anchoring of hashes later (cheap, reversible choice).
+- `Self` records and instance certificates are published on a signed append-only log. **Decided `D1`** (founder, 7 December 2026): root key held offline; signed log replicated by git; anchoring of log hashes on a DLT deferred to a later release.
 - Federation treaties (option C) are signed documents naming the other system's root key, the functions and maximum depths granted, and expiry.
 
 ### 6.3 Transport
@@ -288,8 +288,8 @@ A controlled, preregistered test of the whole path with the least risk.
 
 | Id | Decision | Proposed default | Why it matters |
 | :--- | :--- | :--- | :--- |
-| `D0` | Single system vs federation | Hybrid (C) | Shapes registry and treaties |
-| `D1` | Where `Self` and the root key live | Root key offline; signed log on git; DLT anchoring later | Cost, reversibility, censorship resistance |
+| `D0` | Single system vs federation | **Decided:** hybrid (C) | Shapes registry and treaties |
+| `D1` | Where `Self` and the root key live | **Decided:** root key offline; signed log on git; DLT anchoring later | Cost, reversibility, censorship resistance |
 | `D2` | Who may vouch (`P2`) | Only `P3`/`P4` nodes and founder-approved contract registries | Opens the door to smart-contract attestation (`q_speace_economy`) |
 | `D3` | Drift threshold $\kappa$ | Static per store for v0.1; adaptive later, itself governed by e-process | Adaptive thresholds can be gamed by slow drift |
 | `D4` | Reversibility mechanism | Snapshots for small stores, invertible deltas for large ones | Storage cost vs exact rollback |
@@ -300,7 +300,7 @@ A controlled, preregistered test of the whole path with the least risk.
 
 ## 13. Next steps
 
-1. Founder decides `D0` and `D1`.
-2. Translate §3–§5 into a Python reference module (`sik/`: `gate.py`, `capability.py`, `ledger.py`, `belief.py`, `registry.py`) with the §8 probes as tests, zero external dependencies, consistent with `lab/` conventions.
+1. ~~Founder decides `D0` and `D1`~~ — done (hybrid C; git-replicated signed log).
+2. ~~Translate §3–§5 into a Python reference module with the §8 probes as tests~~ — done: [`sik/`](../sik/) and [`tests/test_sik.py`](../tests/test_sik.py). Zero external dependencies; HMAC-SHA256 stands in for asymmetric signatures until an Ed25519 backend is added.
 3. Preregister and run `EXP-N1`.
 4. Port the module to `q_speace` and sibling repositories as a shared dependency.

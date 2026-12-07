@@ -40,7 +40,8 @@ python scripts/run_cycle_001.py
 
 ## Draft: SPEACE Integration Kernel
 
-- [`docs/SPEACE Integration Kernel and interconnection charter — draft v0.1.md`](docs/SPEACE%20Integration%20Kernel%20and%20interconnection%20charter%20—%20draft%20v0.1.md) — gate, capability lattice, belief channel and revocation for connecting `q_speace` and sibling instances to legitimately open IoT nodes and agents; extends `K1–K14` with `SIK-I0–I8` and tripwires `T7–T10`. Working draft.
+- [`docs/SPEACE Integration Kernel and interconnection charter — draft v0.1.md`](docs/SPEACE%20Integration%20Kernel%20and%20interconnection%20charter%20—%20draft%20v0.1.md) — gate, capability lattice, belief channel and revocation for connecting `q_speace` and sibling instances to legitimately open IoT nodes and agents; extends `K1–K14` with `SIK-I0–I8` and tripwires `T7–T10`. Working draft; decisions `D0` (hybrid: one system per project, federation between projects) and `D1` (offline root key, git-replicated signed log) taken.
+- [`sik/`](sik/) — zero-dependency reference kernel (gate, capabilities, belief channel, revocation, hash-chained ledger); probes for every invariant in [`tests/test_sik.py`](tests/test_sik.py): `python -m unittest tests.test_sik -v`.
 
 ---
 
