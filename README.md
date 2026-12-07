@@ -38,6 +38,12 @@ python scripts/run_cycle_001.py
 
 ---
 
+## Draft: SPEACE Integration Kernel
+
+- [`docs/SPEACE Integration Kernel and interconnection charter — draft v0.1.md`](docs/SPEACE%20Integration%20Kernel%20and%20interconnection%20charter%20—%20draft%20v0.1.md) — gate, capability lattice, belief channel and revocation for connecting `q_speace` and sibling instances to legitimately open IoT nodes and agents; extends `K1–K14` with `SIK-I0–I8` and tripwires `T7–T10`. Working draft.
+
+---
+
 ## Companion Theoretical Track
 
 - **Track B (Operational AGI/ASI Criteria, Two-Sample Certification & Physico-Biological Bounds `v1.2`):** [`rigeneproject/defining_agi_asi`](https://github.com/rigeneproject/defining_agi_asi)
