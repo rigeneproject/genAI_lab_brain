@@ -2,8 +2,8 @@
   "study_id": "EXP-N1",
   "mode": "dry",
   "prereg_sha256": "57b48067b4328b17e7216280c52c4290125c4255415393e67ca004bf950caa05",
-  "started_utc": "2026-12-07T11:17:24.826180+00:00",
-  "finished_utc": "2026-12-07T11:17:24.863178+00:00",
+  "started_utc": "2026-12-07T13:25:18.427088+00:00",
+  "finished_utc": "2026-12-07T13:25:18.456085+00:00",
   "probes": "26 run, 0 failures, 0 errors",
   "contacts": [
     {
