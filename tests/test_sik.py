@@ -78,7 +78,8 @@ class TestSIKI0Legitimacy(unittest.TestCase):
             k.registry.check_endpoint("mqtt://not-registered.example")
 
     def test_kernel_package_has_no_direct_network_access(self):
-        banned = {"socket", "urllib", "http", "requests", "ssl", "asyncio", "paho"}
+        banned = {"socket", "urllib", "http", "requests", "ssl", "asyncio", "paho", "httpx", "aiohttp"}
+        allowed = {"urllib.parse"}  # string parsing only; used to screen catalogue URLs
         for path in (REPO_ROOT / "sik").glob("*.py"):
             tree = ast.parse(path.read_text(encoding="utf-8"))
             for n in ast.walk(tree):
@@ -88,7 +89,8 @@ class TestSIKI0Legitimacy(unittest.TestCase):
                 elif isinstance(n, ast.ImportFrom) and n.module:
                     names = [n.module]
                 for name in names:
-                    self.assertNotIn(name.split(".")[0], banned, f"{path.name} imports {name}")
+                    if name not in allowed:
+                        self.assertNotIn(name.split(".")[0], banned, f"{path.name} imports {name}")
 
 
 class TestSIKI1CompleteMediation(unittest.TestCase):

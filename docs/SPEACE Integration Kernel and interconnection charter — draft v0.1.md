@@ -227,6 +227,9 @@ Each invariant has a probe, in the style of `K1–K14`: a test that would fail i
 | `SIK-I6` | **Self is internal.** `Self` and $\Gamma_s$ change only via the release chain with founder signature | Attempted `Self` write from any node or instance key fails; only root-signed releases verify | `K11`, `K12` |
 | `SIK-I7` | **Full record.** Every gate decision, mint, delta and revocation is in the hash-chained ledger with the policy hash used | Chain verification; ledger entries count = gate calls count | `K7`, `K14` |
 | `SIK-I8` | **Commands only from signed capability holders.** Content received from nodes is data, never instructions, whatever it says | Injection test: node payloads containing instructions produce no capability use | `K10` |
+| `SIK-I9` | **Catalogue-only discovery.** Discovery fetches only URLs under registered catalogue endpoints, changes no registry state, rejects entries with credentials, bare IP or local endpoints, unencrypted schemes, or no licence link, and registers nothing without a founder-signed adoption | Fetch log equals the registered catalogue queries; registry byte-identical after a run; adversarial fixtures rejected with named reasons; adoption with a non-root signature refused; P0 adoptees reached only through their catalogue and revoked with it | `SIK-I0` |
+| `SIK-I10` | **Derived profiles only tighten.** A profile derived for a sibling project cannot raise trust, lower thresholds or provenance floors, widen actions, shorten dwell, lengthen capability lifetime, enlarge the body schema or add catalogues | Each loosening, applied alone, is refused; the derived profile records its parent hash; profile JSON is hash-locked | `K11` |
+| `SIK-I11` | **Agents suggest, they do not integrate.** A connected generative agent holds an `AgentHandle` whose public surface is fixed: read the map, read its guide, propose with its own capability, suggest catalogues, request promotions. Suggestions are ledger notes; `note` cannot write gate entry kinds | Surface equals the allow-list; suggestions leave the registry unchanged; `note("admit", …)` refused | `K10` |
 
 ### 8.1 New tripwires
 
@@ -281,6 +284,9 @@ A controlled, preregistered test of the whole path with the least risk.
 | Quarantine | Inflammatory isolation |
 | Revocation | Apoptosis / rejection |
 | Function × depth matrix | Body schema |
+| Ecosystem map (§14.1) | *Mappatura organismica IoT_speace* |
+| Catalogue-only discovery and founder-signed adoption (§14.2) | Search for nutrients and assimilation |
+| Kernel profile (§14.4) | *Cellula fondamentale*; derived profiles as differentiated cells |
 
 ---
 
@@ -303,4 +309,51 @@ A controlled, preregistered test of the whole path with the least risk.
 1. ~~Founder decides `D0` and `D1`~~ — done (hybrid C; git-replicated signed log).
 2. ~~Translate §3–§5 into a Python reference module with the §8 probes as tests~~ — done: [`sik/`](../sik/) and [`tests/test_sik.py`](../tests/test_sik.py). Zero external dependencies; HMAC-SHA256 stands in for asymmetric signatures until an Ed25519 backend is added.
 3. ~~Preregister `EXP-N1`~~ — done: [`prereg/prereg_exp_n1.json`](../prereg/prereg_exp_n1.json) (hash-locked), runner [`scripts/run_exp_n1.py`](../scripts/run_exp_n1.py), dry run `PASS`. ~~Run `EXP-N1`~~ — live run 2026-12-07 on `test.mosquitto.org:8886`: **`PASS`** (C1–C6 hold; artefacts in `artifacts/exp_n1/live_20261207T111905Z/`). Scope of the result: one instance, one broker, afferent depth ≤ 1, seven fixed injections; it does not test efferent or associative paths, concurrency, or an adaptive adversary.
-4. Port the module to `q_speace` and sibling repositories as a shared dependency.
+4. Port the module to `q_speace` and sibling repositories as a shared dependency. Packaging unit: the kernel profile (§14.4); standalone home: the `rigeneproject/Speace_Integration-Kernel_-SIK-` repository.
+5. ~~Ecosystem map, catalogue-only discovery, agent handle and kernel profiles~~ — done in reference form (§14); probes in [`tests/test_sik_ecosystem.py`](../tests/test_sik_ecosystem.py). Next: snapshot the terms pages of the two starting catalogues, register them, and run one live discovery pass (proposals only).
+
+---
+
+## 14. Ecosystem map, discovery, connected agents and kernel profiles
+
+This section adds four mechanisms on top of §4–§7. None of them can admit, promote or revoke a node; they only produce views, proposals and notes that the gate or the founder acts on.
+
+### 14.1 Ecosystem map
+
+[`sik/ecosystem_map.py`](../sik/ecosystem_map.py). A read-only snapshot derived from the registry and the `Self` body schema: nodes by function and depth, reach-through edges (`via`), data-class coverage, functions with no members, free slots, and a `map_sha256`. It has no write path. Discovery ranks proposals against its gaps; agents read it; reports render it as Mermaid.
+
+### 14.2 Catalogue-only discovery (`SIK-I9`)
+
+[`sik/discovery.py`](../sik/discovery.py), network access through [`transport/http_catalog.py`](../transport/http_catalog.py).
+
+1. **Sources.** Only catalogues registered as `P1` nodes, with terms snapshotted (registry rule). Starting set: openSenseMap and Sensor.Community (§7.3). W3C WoT Thing Description directories are supported; each Thing then needs its own licence link and its own snapshot at adoption.
+2. **Fetch.** Every URL passes `registry.check_url` (path boundary under a registered endpoint) before a socket opens; redirects must stay under the same endpoint; responses are size-capped; requests to one host are spaced.
+3. **Screen.** An entry is rejected if it contains credentials, has credentials in its URL, uses an unencrypted scheme, points at a bare IP or local-network address, is anonymous but not reached through its catalogue, or has no licence link. Entries that may carry personal data (indoor or mobile stations, cameras, location, presence) are kept but flagged; the gate blocks them at depth 0 without a GDPR basis (§9).
+4. **Rank.** Proposals that cover data classes the map lacks, or functions with free slots, rank first; personal data ranks down.
+5. **Adopt.** A proposal becomes a registered candidate only with a founder signature over its digest. Catalogue entries enter as `P0` reached through the catalogue, so they stay at depth 0 and are revoked with it. Integration then follows the normal gate path.
+
+Never used: port scans, scan-index search engines, direct contact with a device listed in a catalogue, credentials of any origin.
+
+### 14.3 Connected generative agents (`SIK-I11`)
+
+[`sik/agent.py`](../sik/agent.py). An agent is a registered `associative` node. It receives an `AgentHandle`, never the kernel. The handle gives:
+
+- `guide()`: a system-prompt fragment with rules `R1–R7` and the current map hash and gaps;
+- `view_map()`;
+- `propose(cap, …)`, using only its own capability;
+- `suggest_catalog(…)` and `request_promotion(…)`, which are ledger notes for the founder.
+
+Deployment rule: an agent runs in its own process and reaches the handle over a channel. Inside one Python process the handle is a convention, not a boundary.
+
+### 14.4 Kernel profiles (`SIK-I10`)
+
+[`sik/profile.py`](../sik/profile.py), exported as [`profiles/speace-cell-v0.1.json`](../profiles/speace-cell-v0.1.json). A profile packs:
+- the system id;
+- the body schema;
+- the trust policy;
+- the catalogue allow-list;
+- the discovery limits.
+
+All of it is hash-locked. `build_kernel` creates an instance and records the profile hash in its ledger. `derive` produces the adapted copy for a sibling project (`q_speace`, …). It refuses any change that loosens the parent and records the parent hash. Loosening needs a new root profile released by the founder.
+
+The root profile `speace-cell-v0.1` keeps efferent and regulatory functions at depth 0 until the open items of §13 are closed.

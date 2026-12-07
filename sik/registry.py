@@ -45,6 +45,21 @@ class NodeRegistry:
                 return n
         raise RegistryError(f"SIK-I0: endpoint {endpoint} is not a registered legitimate node")
 
+    def check_url(self, url: str) -> Node:
+        """Like `check_endpoint`, for HTTP paths under a registered base endpoint (catalogue APIs).
+
+        The URL must equal a registered endpoint or extend it at a path or query boundary, so
+        `https://api.example/boxes/1` passes for base `https://api.example` but
+        `https://api.example.evil.net/` does not.
+        """
+        for n in self._nodes.values():
+            base = n.endpoint.rstrip("/")
+            if n.status == NodeStatus.REVOKED:
+                continue
+            if url == n.endpoint or url == base or (url.startswith(base) and url[len(base)] in "/?"):
+                return n
+        raise RegistryError(f"SIK-I0: url {url} is not under a registered legitimate endpoint")
+
     def nodes(self) -> List[Node]:
         return list(self._nodes.values())
 

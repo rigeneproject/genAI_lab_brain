@@ -295,6 +295,22 @@ class Kernel:
             self._revoked_caps.add(cid)
         self._log("cap_revoke", {"cap_ids": sorted(cap_ids), "reason": reason}, now)
 
+    # ------------------------------------------------------------------ observations and founder checks
+    NOTE_KINDS = ("discovery_", "agent_")
+
+    def note(self, kind: str, payload: Dict[str, Any], now: int) -> Dict[str, Any]:
+        """Record an observation that changes no kernel state (discovery runs, agent requests).
+
+        Only the `discovery_` and `agent_` kinds are accepted, so this path cannot forge a gate
+        entry such as `admit` or `cap_revoke` that ledger replay would trust.
+        """
+        if not kind.startswith(self.NOTE_KINDS):
+            raise SIKError(f"note kind {kind!r} not allowed")
+        return self._log(kind, payload, now)
+
+    def verify_founder(self, obj: Any, signature: str) -> bool:
+        return verify(self._root_key, obj, signature)
+
     # ------------------------------------------------------------------ audit and tripwires
     def replay_live_capabilities(self) -> Set[str]:
         live: Set[str] = set()
