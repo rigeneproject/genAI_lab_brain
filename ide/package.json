@@ -1,10 +1,11 @@
 {
   "name": "lab-studio",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Lab Studio: IDE desktop per genAI_lab_brain con LLM locali via Ollama",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "package:win": "powershell -ExecutionPolicy Bypass -File scripts/package-win.ps1"
   },
   "keywords": [],
   "author": "Roberto De Biase",

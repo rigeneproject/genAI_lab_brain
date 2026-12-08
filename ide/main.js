@@ -15,7 +15,10 @@ try { pty = require('@lydell/node-pty'); } catch (e) { console.warn('node-pty no
 
 // ---------------------------------------------------------------- impostazioni
 const SETTINGS_FILE = path.join(app.getPath('userData'), 'settings.json');
-const DEFAULT_ROOT = path.resolve(__dirname, '..');
+// Da sorgente (ide/ nel repo) la cartella di lavoro è il laboratorio; nella
+// versione pacchettizzata si parte dai Documenti e si chiede al primo avvio.
+const DEFAULT_ROOT = app.isPackaged ? app.getPath('documents') : path.resolve(__dirname, '..');
+const FIRST_RUN = !fs.existsSync(path.join(app.getPath('userData'), 'settings.json'));
 const DEFAULTS = {
   workspace: DEFAULT_ROOT,
   ollamaUrl: 'http://127.0.0.1:11434',
@@ -57,6 +60,14 @@ function createWindow() {
   });
   Menu.setApplicationMenu(null);
   win.on('closed', () => { win = null; quitting = true; app.quit(); });
+  if (app.isPackaged && FIRST_RUN) {
+    const r = dialog.showOpenDialogSync({
+      title: 'Lab Studio — scegli la cartella del laboratorio (es. genAI_lab_brain)',
+      properties: ['openDirectory'], defaultPath: DEFAULT_ROOT,
+    });
+    if (r && r[0]) settings.workspace = r[0];
+    saveSettings();
+  }
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/.test(url)) shell.openExternal(url);

@@ -18,6 +18,8 @@ IDE desktop per Windows per lavorare su `genAI_lab_brain` con i modelli LLM loca
 
 Da terminale: `cd ide; npm install; npm start`.
 
+**Versione portatile** (senza Node/npm): scarica `Lab-Studio-<versione>-win-x64.zip` dalle [release](https://github.com/rigeneproject/genAI_lab_brain/releases), estrai e avvia `Lab Studio.exe`; al primo avvio scegli la cartella del laboratorio. Per crearla da sorgente: `cd ide; npm install; npm run package:win` → `ide/dist/`. Novità per versione in [CHANGELOG.md](CHANGELOG.md).
+
 ## Assistente
 
 - **Modello**: il menu in alto elenca i modelli di `ollama list` (esclusi quelli di embedding). I modelli `☁ …:cloud` girano sui server di Ollama, non sul PC: ciò che invii, file inclusi, esce dalla macchina.
