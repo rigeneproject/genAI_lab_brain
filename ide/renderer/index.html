@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'" />
+  <title>Lab Studio</title>
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">⚗ Lab Studio</div>
+    <div id="ws-path" title="Cartella di lavoro"></div>
+    <button id="btn-open-ws" class="ghost" title="Apri un'altra cartella">Apri cartella…</button>
+    <div class="spacer"></div>
+    <div id="ollama-status" title="Stato di Ollama"><span class="dot"></span><span class="label">Ollama…</span></div>
+  </header>
+
+  <main id="layout">
+    <!-- Sidebar ---------------------------------------------------------->
+    <aside id="sidebar">
+      <div class="side-head">
+        <span>ESPLORA</span>
+        <div class="icons">
+          <button class="icon" id="btn-new-file" title="Nuovo file">＋</button>
+          <button class="icon" id="btn-new-dir" title="Nuova cartella">▣</button>
+          <button class="icon" id="btn-refresh" title="Aggiorna">⟳</button>
+        </div>
+      </div>
+      <div id="tree"></div>
+      <div class="side-head"><span>COMANDI DEL LAB</span></div>
+      <div id="quick"></div>
+    </aside>
+    <div class="splitter v" data-target="sidebar" data-side="left"></div>
+
+    <!-- Centro: editor + terminale --------------------------------------->
+    <section id="center">
+      <div id="tabs"></div>
+      <div id="editor-wrap">
+        <div id="editor"></div>
+        <div id="welcome">
+          <h1>Lab Studio</h1>
+          <p>Apri un file dall'esploratore a sinistra, usa il terminale in basso e chiedi all'assistente a destra.</p>
+          <ul>
+            <li><kbd>Ctrl</kbd>+<kbd>S</kbd> salva il file</li>
+            <li><kbd>Ctrl</kbd>+<kbd>P</kbd> apre un file per nome</li>
+            <li><kbd>Ctrl</kbd>+<kbd>`</kbd> mostra/nasconde il terminale</li>
+            <li><kbd>Ctrl</kbd>+<kbd>L</kbd> manda la selezione all'assistente</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Invio</kbd> nella chat invia il messaggio</li>
+          </ul>
+        </div>
+      </div>
+      <div class="splitter h" data-target="panel"></div>
+      <div id="panel">
+        <div id="term-tabs">
+          <span class="panel-title">TERMINALE</span>
+          <div id="term-tablist"></div>
+          <button class="icon" id="btn-new-term" title="Nuovo terminale">＋</button>
+          <button class="icon" id="btn-kill-term" title="Chiudi terminale">🗑</button>
+        </div>
+        <div id="terms"></div>
+      </div>
+    </section>
+    <div class="splitter v" data-target="chat" data-side="right"></div>
+
+    <!-- Assistente ------------------------------------------------------->
+    <aside id="chat">
+      <div id="right-tabs">
+        <div class="rtab active" data-pane="pane-assistant">Assistente</div>
+        <div class="rtab" data-pane="pane-dots">Dots <span id="dots-badge" hidden></span></div>
+      </div>
+      <div id="pane-dots" class="rpane" hidden>
+        <div id="dots-bar">
+          <div id="dots-list"></div>
+          <button class="icon" id="btn-new-dot" title="Nuovo dot">＋</button>
+          <button class="icon" id="btn-dots-conn" title="Connessioni (GitHub)">🔗</button>
+        </div>
+        <div id="approvals"></div>
+        <div id="conn-pane" hidden></div>
+        <div id="dot-view">
+          <div id="dot-empty" class="msg hint">
+            I <b>Dots</b> sono agenti persistenti e proattivi che girano in locale con Ollama: hanno un incarico, memoria,
+            un piano di task e si risvegliano da soli (a intervalli, quando cambiano file, all'avvio) anche con la finestra chiusa (restano nella tray).
+            Le azioni sensibili chiedono il tuo permesso qui sopra.<br><br>Premi <b>＋</b> per creare il primo dot.
+          </div>
+          <div id="dot-detail" hidden>
+            <div id="dot-head">
+              <span id="dot-title"></span>
+              <span id="dot-status"></span>
+              <div class="spacer"></div>
+              <button class="icon" id="dot-run" title="Esegui ora un ciclo">▶</button>
+              <button class="icon" id="dot-pause" title="Pausa / riprendi">⏸</button>
+              <button class="icon" id="dot-stop" title="Ferma il ciclo in corso">■</button>
+              <button class="icon" id="dot-browser" title="Mostra/nascondi il browser del dot">🌐</button>
+              <button class="icon" id="dot-folder" title="Apri cartella artefatti">📁</button>
+            </div>
+            <div id="dot-tabs">
+              <div class="dtab active" data-tab="chat">Chat</div>
+              <div class="dtab" data-tab="log">Attività</div>
+              <div class="dtab" data-tab="tasks">Task</div>
+              <div class="dtab" data-tab="memory">Memoria</div>
+              <div class="dtab" data-tab="config">Config</div>
+            </div>
+            <div id="dot-body"></div>
+            <div id="dot-composer">
+              <textarea id="dot-input" rows="2" placeholder="Scrivi al dot… (Ctrl+Invio)"></textarea>
+              <button id="dot-send" class="primary">Invia</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="pane-assistant" class="rpane">
+      <div class="chat-head">
+        <select id="model" title="Modello Ollama"></select>
+        <button class="icon" id="btn-settings" title="Impostazioni del modello">⚙</button>
+        <button class="icon" id="btn-new-chat" title="Nuova conversazione">✎</button>
+      </div>
+      <div id="settings-pane" hidden>
+        <label>Temperatura <input type="range" id="temp" min="0" max="1.5" step="0.05" /><span id="temp-v"></span></label>
+        <label>Contesto (num_ctx) <input type="number" id="numctx" min="2048" max="131072" step="1024" /></label>
+        <label class="row"><input type="checkbox" id="think" /> Mostra ragionamento (modelli "thinking")</label>
+        <label class="row"><input type="checkbox" id="tools" /> Strumenti agente (leggi/cerca file; scrivi/esegui con conferma)</label>
+        <label>Prompt di sistema <textarea id="sysprompt" rows="5"></textarea></label>
+        <div id="model-info"></div>
+      </div>
+      <div id="messages"></div>
+      <div id="composer">
+        <div id="ctx-chips"></div>
+        <textarea id="input" rows="3" placeholder="Chiedi al modello locale… (Ctrl+Invio per inviare)"></textarea>
+        <div class="composer-bar">
+          <label class="row small"><input type="checkbox" id="ctx-file" checked /> includi file aperto</label>
+          <div class="spacer"></div>
+          <button id="btn-stop" class="danger" hidden>Stop</button>
+          <button id="btn-send" class="primary">Invia</button>
+        </div>
+      </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="palette" hidden>
+    <input id="palette-input" placeholder="Cerca un file per nome…" />
+    <div id="palette-list"></div>
+  </div>
+  <div id="ctxmenu" hidden></div>
+  <div id="toast" hidden></div>
+
+  <!-- I moduli UMD vanno caricati PRIMA del loader AMD di Monaco. -->
+  <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script src="app.js"></script>
+  <script src="dots.js"></script>
+</body>
+</html>
