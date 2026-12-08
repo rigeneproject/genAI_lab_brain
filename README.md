@@ -36,6 +36,10 @@ python scripts/run_study_a.py
 python scripts/run_cycle_001.py
 ```
 
+### Desktop IDE (optional)
+
+[`ide/`](ide/) — **Lab Studio**, a Windows desktop IDE for this lab (Electron): editor, integrated PowerShell terminal, one-click lab commands, a chat with local Ollama models, and **Dots** (persistent, proactive local agents with memory, task plans, permissions and an approval queue). Start with `ide/Avvia Lab Studio.cmd`; see [`ide/README.md`](ide/README.md). The Python lab itself still has zero dependencies.
+
 ---
 
 ## Draft: SPEACE Integration Kernel
